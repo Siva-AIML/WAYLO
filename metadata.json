@@ -1,0 +1,6 @@
+{
+  "name": "Smart Stop Guardian",
+  "description": "Voice-first public bus travel assistant for Indian commuters with Tamil & English speech guidance, live GPS stop alerts, wrong-bus detection, and offline route tracking.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overscroll-behavior-y: contain;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Leaflet map overrides to match Midnight Black / Cobalt Blue aesthetic */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #0B0F19;
+}
+
+html:not(.dark) .leaflet-container {
+  background: #E2E8F0;
+}
+
+.dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(85%);
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(7, 9, 15, 0.72) !important;
+  color: #94a3b8 !important;
+}
+
+html:not(.dark) .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #475569 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #60a5fa !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.battery-saver *,
+html.battery-saver *::before,
+html.battery-saver *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.battery-saver .backdrop-blur-sm,
+html.battery-saver .backdrop-blur-md {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Accessibility: Increase Font Size */
+html.large-font {
+  font-size: 118.75%;
+}
+
+html.large-font body {
+  line-height: 1.6;
+}
+
+/* Accessibility: High Contrast Mode */
+html.high-contrast.dark body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast:not(.dark) body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.high-contrast.dark .dark\:bg-\[\#0E131F\],
+html.high-contrast.dark .dark\:bg-\[\#07090F\] {
+  background-color: #000000 !important;
+}
+
+html.high-contrast:not(.dark) .bg-white,
+html.high-contrast:not(.dark) .bg-slate-50,
+html.high-contrast:not(.dark) .bg-slate-100 {
+  background-color: #ffffff !important;
+}
+
+html.high-contrast.dark .dark\:border-slate-800,
+html.high-contrast.dark .dark\:border-slate-700 {
+  border-color: #facc15 !important;
+  border-width: 1.5px !important;
+}
+
+html.high-contrast:not(.dark) .border-slate-200,
+html.high-contrast:not(.dark) .border-slate-300 {
+  border-color: #000000 !important;
+  border-width: 1.5px !important;
+}
+
+html.high-contrast.dark .dark\:text-slate-400,
+html.high-contrast.dark .dark\:text-slate-300,
+html.high-contrast.dark .text-slate-500 {
+  color: #f8fafc !important;
+}
+
+html.high-contrast:not(.dark) .text-slate-500,
+html.high-contrast:not(.dark) .text-slate-600,
+html.high-contrast:not(.dark) .text-slate-700 {
+  color: #000000 !important;
+}
+
+html.high-contrast a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Accessibility: Focus Visibility for High Contrast & Screen Reader Assist */
+html.high-contrast *:focus-visible,
+html.sr-assist *:focus-visible {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 2px !important;
+}
+
