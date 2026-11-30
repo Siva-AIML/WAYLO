@@ -15,16 +15,22 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Smart Stop Guardian',
-          short_name: 'StopGuard',
-          description: 'Voice-first public bus travel assistant with Tamil & English stop alerts, wrong-bus detection, and offline tracking.',
-          theme_color: '#07090F',
-          background_color: '#07090F',
+          name: 'WAYLO',
+          short_name: 'WAYLO',
+          description: 'WAYLO — Voice-first public bus travel assistant with Tamil & English stop alerts, wrong-bus detection, and offline tracking.',
+          theme_color: '#000000',
+          background_color: '#000000',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
           scope: '/',
           icons: [
+            {
+              src: '/icon.svg',
+              sizes: 'any',
+              type: 'image/svg+xml',
+              purpose: 'any',
+            },
             {
               src: '/pwa-192x192.png',
               sizes: '192x192',
@@ -46,6 +52,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           runtimeCaching: [
             {

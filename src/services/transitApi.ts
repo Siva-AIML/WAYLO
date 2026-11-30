@@ -2,6 +2,7 @@ import {
   DEMO_DATASET_NOTICE,
   DEMO_ROUTES,
   DEMO_STOPS,
+  INITIAL_CROWDEDNESS_REPORTS,
   INITIAL_REPORTS,
   INITIAL_TEMP_STOP_OVERRIDES,
 } from '../data/demoRoutes.ts';
@@ -93,7 +94,10 @@ export async function fetchTransitCatalog(forceOffline: boolean): Promise<Transi
     routes: DEMO_ROUTES,
     tempOverrides: INITIAL_TEMP_STOP_OVERRIDES,
     reports: [...loadPendingReports(), ...INITIAL_REPORTS],
-    crowdednessReports: loadPendingCrowdednessReports(),
+    crowdednessReports: [
+      ...loadPendingCrowdednessReports(),
+      ...INITIAL_CROWDEDNESS_REPORTS,
+    ],
     isFromCache: true,
   };
 }

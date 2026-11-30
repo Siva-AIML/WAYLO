@@ -5,6 +5,7 @@ import {
   isSpeechRecognitionSupported,
   speakGuidance,
   startVoiceRecognition,
+  unlockSpeechAudio,
 } from '../services/speechService.ts';
 import type { AppSettings, BusStop, CachedDestinationSearch } from '../types/transit.ts';
 
@@ -52,6 +53,7 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
   const speechSupported = isSpeechRecognitionSupported();
 
   const toggleVoice = () => {
+    unlockSpeechAudio();
     if (isListening) {
       stopRecRef.current?.();
       setIsListening(false);
@@ -96,7 +98,7 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
   return (
     <div className="space-y-6">
       {/* Voice-First Hero Action */}
-      <section className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+      <section className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight [text-wrap:balance]">
@@ -111,14 +113,16 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
           {spokenFeedback && (
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                unlockSpeechAudio();
                 speakGuidance(spokenFeedback, settings.language, {
                   enabled: true,
                   volume: settings.voiceVolume,
-                })
-              }
+                  voiceName: settings.voiceName,
+                });
+              }}
               aria-label={t.replayVoice}
-              className="min-h-[44px] min-w-[44px] rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="min-h-[44px] min-w-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-transparent dark:border-[#1B2336] text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0 hover:bg-slate-200 dark:hover:border-[#007BA7] transition-colors"
             >
               <Volume2 className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -130,10 +134,10 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
           type="button"
           onClick={toggleVoice}
           aria-pressed={isListening}
-          className={`w-full min-h-[72px] rounded-2xl px-5 py-4 flex items-center justify-center gap-3 font-display font-bold text-lg transition-all active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+          className={`w-full min-h-[72px] rounded-2xl px-5 py-4 flex items-center justify-center gap-3 font-display font-bold text-lg transition-all active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
             isListening
-              ? 'bg-lime-400 text-slate-950'
-              : 'bg-blue-600 hover:bg-blue-500 text-white'
+              ? 'bg-[#FF2E7E] text-black'
+              : 'bg-[#007BA7] hover:bg-[#0090C1] text-white'
           }`}
         >
           {isListening ? (
@@ -149,7 +153,7 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
         {isListening && (
           <p
             aria-live="polite"
-            className="mt-3 text-sm font-medium text-lime-700 dark:text-lime-300 text-center"
+            className="mt-3 text-sm font-medium text-[#C81259] dark:text-[#FF4D94] text-center"
           >
             {interimText ? `"${interimText}"` : t.listeningPrompt}
           </p>
@@ -185,12 +189,12 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
               onChange={(e) => onQueryChange(e.target.value)}
               placeholder={t.typeDestinationPlaceholder}
               aria-label={t.typeDestinationPlaceholder}
-              className="w-full min-h-[48px] pl-11 pr-4 rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 text-sm text-slate-950 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+              className="w-full min-h-[48px] pl-11 pr-4 rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] text-sm text-slate-950 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[#007BA7]"
             />
           </div>
           <button
             type="submit"
-            className="min-h-[48px] px-5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold text-sm whitespace-nowrap shrink-0 transition-colors"
+            className="min-h-[48px] px-5 rounded-xl bg-slate-900 dark:bg-[#111726] hover:bg-[#007BA7] dark:hover:bg-[#007BA7] text-white font-semibold text-sm whitespace-nowrap shrink-0 transition-colors"
           >
             {t.searchButton}
           </button>
@@ -211,8 +215,8 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
                   onClick={() => onSelectQuickStop(stop)}
                   className={`min-h-[46px] px-3 py-2 rounded-xl border text-left transition-colors ${
                     active
-                      ? 'bg-blue-600/15 border-blue-500 text-blue-700 dark:text-blue-300'
-                      : 'bg-slate-50 dark:bg-[#07090F] border-slate-200 dark:border-slate-800 hover:border-blue-500/60'
+                      ? 'bg-[#007BA7]/15 border-[#007BA7] dark:border-[#38BDF8] text-[#007BA7] dark:text-[#38BDF8]'
+                      : 'bg-slate-50 dark:bg-[#040509] border-slate-200 dark:border-[#1B2336] hover:border-[#007BA7]'
                   }`}
                 >
                   <span className="block text-sm font-semibold truncate">
@@ -229,12 +233,12 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
       {recentSearches.length > 0 && (
         <section
           aria-label={t.recentSearchesTitle}
-          className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3"
+          className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-4 sm:p-5 space-y-3"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
               <History
-                className="w-5 h-5 text-blue-600 dark:text-lime-400 shrink-0 mt-0.5"
+                className="w-5 h-5 text-[#007BA7] dark:text-[#FF4D94] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <div>
@@ -288,8 +292,8 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
                   key={entry.id}
                   className={`flex items-center gap-2 rounded-2xl border transition-colors ${
                     isSelected
-                      ? 'bg-blue-600/12 border-blue-500'
-                      : 'bg-slate-50 dark:bg-[#07090F] border-slate-200 dark:border-slate-800 hover:border-blue-500/60'
+                      ? 'bg-[#007BA7]/12 border-[#007BA7] dark:border-[#38BDF8]'
+                      : 'bg-slate-50 dark:bg-[#040509] border-slate-200 dark:border-[#1B2336] hover:border-[#007BA7]'
                   }`}
                 >
                   <button
@@ -310,7 +314,7 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
                     <ArrowRight
                       className={`w-4 h-4 shrink-0 ${
                         isSelected
-                          ? 'text-blue-600 dark:text-lime-400'
+                          ? 'text-[#007BA7] dark:text-[#FF4D94]'
                           : 'text-slate-400'
                       }`}
                       aria-hidden="true"
@@ -324,7 +328,7 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
                         ? `${title} தேடலை நீக்கு`
                         : `Remove ${title} from recent searches`
                     }
-                    className="min-h-[44px] min-w-[44px] mr-1 rounded-xl text-slate-400 hover:text-red-500 dark:hover:text-red-400 flex items-center justify-center shrink-0 transition-colors"
+                    className="min-h-[44px] min-w-[44px] mr-1 rounded-xl text-slate-400 hover:text-[#FF2E7E] flex items-center justify-center shrink-0 transition-colors"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -337,19 +341,19 @@ export const VoiceSearchHome: React.FC<VoiceSearchHomeProps> = ({
 
       {/* Disambiguated Destination Matches if multiple stops match text */}
       {matchedStops.length > 1 && !selectedStop && (
-        <section className="rounded-2xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-4">
+        <section className="rounded-2xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-4">
           <p className="text-sm font-semibold mb-3">
             {settings.language === 'ta'
               ? 'பொருந்தும் நிறுத்தத்தைத் தேர்ந்தெடுக்கவும்'
               : 'Select the exact destination stop'}
           </p>
-          <div className="divide-y divide-slate-200 dark:divide-slate-800">
+          <div className="divide-y divide-slate-200 dark:divide-[#1B2336]">
             {matchedStops.map((stop) => (
               <button
                 key={stop.id}
                 type="button"
                 onClick={() => onSelectQuickStop(stop)}
-                className="w-full min-h-[56px] py-3 flex items-center justify-between gap-3 text-left hover:text-blue-500 transition-colors"
+                className="w-full min-h-[56px] py-3 flex items-center justify-between gap-3 text-left hover:text-[#007BA7] dark:hover:text-[#38BDF8] transition-colors"
               >
                 <div>
                   <p className="font-semibold text-base">

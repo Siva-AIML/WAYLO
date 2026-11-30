@@ -196,8 +196,8 @@ const InnerGoogleMapContent: React.FC<InnerMapContentProps> = ({
       const routeLine = new mapsLib.Polyline({
         path: route.polyline,
         geodesic: true,
-        strokeColor: '#2563EB',
-        strokeOpacity: 0.92,
+        strokeColor: '#007BA7',
+        strokeOpacity: 0.94,
         strokeWeight: 5,
         map,
       });
@@ -211,7 +211,7 @@ const InnerGoogleMapContent: React.FC<InnerMapContentProps> = ({
           { lat: tempOverride.tempLat, lng: tempOverride.tempLng },
         ],
         geodesic: true,
-        strokeColor: '#A3E635',
+        strokeColor: '#FF2E7E',
         strokeOpacity: 0.95,
         strokeWeight: 4,
         map,
@@ -346,13 +346,13 @@ const InnerGoogleMapContent: React.FC<InnerMapContentProps> = ({
               onClick={() => setSelectedStopId(stop.id)}
             >
               <div className="flex flex-col items-center cursor-pointer select-none">
-                <div className="flex items-center gap-1 rounded-xl bg-lime-400 text-slate-950 border-2 border-[#07090F] px-2 py-1 shadow-lg">
+                <div className="flex items-center gap-1 rounded-xl bg-[#FF2E7E] text-black border-2 border-[#000000] px-2 py-1 shadow-lg">
                   <Flag className="w-3.5 h-3.5 shrink-0 stroke-[2.5]" aria-hidden="true" />
                   <span className="text-[10px] font-extrabold uppercase tracking-wide leading-none">
                     {language === 'ta' ? 'இலக்கு' : 'DEST'}
                   </span>
                 </div>
-                <div className="w-2.5 h-2.5 -mt-1.5 rotate-45 bg-lime-400 border-r-2 border-b-2 border-[#07090F]" />
+                <div className="w-2.5 h-2.5 -mt-1.5 rotate-45 bg-[#FF2E7E] border-r-2 border-b-2 border-[#000000]" />
               </div>
             </AdvancedMarker>
           );
@@ -369,13 +369,13 @@ const InnerGoogleMapContent: React.FC<InnerMapContentProps> = ({
               onClick={() => setSelectedStopId(stop.id)}
             >
               <div className="flex flex-col items-center cursor-pointer select-none">
-                <div className="flex items-center gap-1 rounded-xl bg-sky-400 text-slate-950 border-2 border-[#07090F] px-2 py-1 shadow-lg">
+                <div className="flex items-center gap-1 rounded-xl bg-[#38BDF8] text-black border-2 border-[#000000] px-2 py-1 shadow-lg">
                   <BusFront className="w-3.5 h-3.5 shrink-0 stroke-[2.4]" aria-hidden="true" />
                   <span className="text-[10px] font-extrabold uppercase tracking-wide leading-none">
                     {language === 'ta' ? 'ஏறு' : 'BOARD'}
                   </span>
                 </div>
-                <div className="w-2.5 h-2.5 -mt-1.5 rotate-45 bg-sky-400 border-r-2 border-b-2 border-[#07090F]" />
+                <div className="w-2.5 h-2.5 -mt-1.5 rotate-45 bg-[#38BDF8] border-r-2 border-b-2 border-[#000000]" />
               </div>
             </AdvancedMarker>
           );
@@ -390,7 +390,7 @@ const InnerGoogleMapContent: React.FC<InnerMapContentProps> = ({
             zIndex={10}
             onClick={() => setSelectedStopId(stop.id)}
           >
-            <div className="w-6 h-6 rounded-full bg-[#0E131F] border-2 border-blue-500 text-white text-[10px] font-bold font-mono-tabular flex items-center justify-center shadow-md cursor-pointer">
+            <div className="w-6 h-6 rounded-full bg-[#080A10] border-2 border-[#0EA5E9] text-white text-[10px] font-bold font-mono-tabular flex items-center justify-center shadow-md cursor-pointer">
               {idx + 1}
             </div>
           </AdvancedMarker>
@@ -409,8 +409,8 @@ const InnerGoogleMapContent: React.FC<InnerMapContentProps> = ({
         >
           <Pin
             background="#FACC15"
-            borderColor="#07090F"
-            glyphColor="#07090F"
+            borderColor="#000000"
+            glyphColor="#000000"
             glyphText="TMP"
           />
         </AdvancedMarker>
@@ -425,13 +425,13 @@ const InnerGoogleMapContent: React.FC<InnerMapContentProps> = ({
           <div className="relative flex items-center justify-center">
             <span
               className={`absolute w-10 h-10 rounded-full ${
-                isDeviated ? 'bg-orange-500/30' : 'bg-blue-500/25'
+                isDeviated ? 'bg-[#FF2E7E]/30' : 'bg-[#0EA5E9]/25'
               }`}
               aria-hidden="true"
             />
             <div
               className={`relative w-7 h-7 rounded-full border-2 border-white shadow-lg flex items-center justify-center ${
-                isDeviated ? 'bg-orange-500' : 'bg-blue-600'
+                isDeviated ? 'bg-[#FF2E7E]' : 'bg-[#007BA7]'
               }`}
             >
               <Navigation
@@ -454,7 +454,7 @@ const InnerGoogleMapContent: React.FC<InnerMapContentProps> = ({
           onCloseClick={() => setSelectedStopId(null)}
         >
           <div className="text-slate-900 text-xs p-1 max-w-[210px]">
-            <p className="text-[10px] font-bold uppercase tracking-wide text-blue-700">
+            <p className="text-[10px] font-bold uppercase tracking-wide text-[#007BA7]">
               {activeInfoRole}
             </p>
             <p className="font-bold mt-0.5">
@@ -670,10 +670,10 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
     const activeRouteStopIds = new Set(routeStops.map((s) => `stop-${s.id}`));
 
     return (
-      <div className="w-full h-full bg-slate-900 dark:bg-[#07090F] flex flex-col justify-between p-4">
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-amber-950/70 border border-amber-700/60 px-3 py-2 text-xs text-amber-200">
+      <div className="w-full h-full bg-[#000000] flex flex-col justify-between p-4">
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-[#080C14] border border-[#007BA7]/60 px-3 py-2 text-xs text-sky-200">
           <div className="flex items-center gap-2 min-w-0">
-            <WifiOff className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <WifiOff className="w-4 h-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
             <span className="truncate">
               {isOffline
                 ? language === 'ta'
@@ -690,7 +690,7 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
                 : 'Schematic Corridor View — Live map tiles unavailable; using cached GPS geometry.'}
             </span>
           </div>
-          <span className="font-mono-tabular text-[11px] text-amber-300 shrink-0">
+          <span className="font-mono-tabular text-[11px] text-[#FF4D94] shrink-0">
             {cachedVectorTiles.length} tiles
           </span>
         </div>
@@ -716,8 +716,8 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
                   y={y}
                   width={w}
                   height={h}
-                  fill="rgba(15,23,42,0.28)"
-                  stroke="#1e293b"
+                  fill="rgba(8,14,26,0.38)"
+                  stroke="#162033"
                   strokeWidth="0.8"
                   strokeDasharray="3 3"
                 />
@@ -730,9 +730,9 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
 
           {cachedVectorTiles.length === 0 && (
             <>
-              <line x1="20" y1="60" x2="340" y2="60" stroke="#1e293b" strokeWidth="1" />
-              <line x1="20" y1="120" x2="340" y2="120" stroke="#1e293b" strokeWidth="1" />
-              <line x1="20" y1="180" x2="340" y2="180" stroke="#1e293b" strokeWidth="1" />
+              <line x1="20" y1="60" x2="340" y2="60" stroke="#162033" strokeWidth="1" />
+              <line x1="20" y1="120" x2="340" y2="120" stroke="#162033" strokeWidth="1" />
+              <line x1="20" y1="180" x2="340" y2="180" stroke="#162033" strokeWidth="1" />
             </>
           )}
 
@@ -747,10 +747,10 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
               .join(' ');
             const stroke =
               road.kind === 'corridor'
-                ? '#1e3a8a'
+                ? '#005A7A'
                 : road.kind === 'major'
-                ? '#475569'
-                : '#334155';
+                ? '#334155'
+                : '#1E293B';
             const strokeWidth = road.kind === 'major' ? 2.1 : road.kind === 'corridor' ? 2 : 1.2;
             return (
               <polyline
@@ -786,7 +786,7 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
             <polyline
               points={polyStr}
               fill="none"
-              stroke="#2563EB"
+              stroke="#0EA5E9"
               strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -801,19 +801,19 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
             if (isDest) {
               return (
                 <g key={stop.id}>
-                  <circle cx={x} cy={y} r={10} fill="rgba(163,230,53,0.22)" />
+                  <circle cx={x} cy={y} r={10} fill="rgba(255,46,126,0.24)" />
                   <circle
                     cx={x}
                     cy={y}
                     r={7}
-                    fill="#A3E635"
-                    stroke="#07090F"
+                    fill="#FF2E7E"
+                    stroke="#000000"
                     strokeWidth="2"
                   />
                   <text
                     x={x + 11}
                     y={y + 3}
-                    fill="#A3E635"
+                    fill="#FF4D94"
                     fontSize="9"
                     fontWeight="700"
                   >
@@ -833,7 +833,7 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
                     height={12}
                     rx={3}
                     fill="#38BDF8"
-                    stroke="#07090F"
+                    stroke="#000000"
                     strokeWidth="2"
                   />
                   <text
@@ -856,7 +856,7 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
                   cy={y}
                   r={4}
                   fill="#E2E8F0"
-                  stroke="#07090F"
+                  stroke="#000000"
                   strokeWidth="1.5"
                 />
                 <text
@@ -883,7 +883,7 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
                     y1={orig.y}
                     x2={tmp.x}
                     y2={tmp.y}
-                    stroke="#FACC15"
+                    stroke="#FF2E7E"
                     strokeWidth="2"
                     strokeDasharray="4 3"
                   />
@@ -892,7 +892,7 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
                     cy={tmp.y}
                     r="6"
                     fill="#FACC15"
-                    stroke="#07090F"
+                    stroke="#000000"
                     strokeWidth="1.5"
                   />
                 </g>
@@ -909,13 +909,13 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
                     cx={pos.x}
                     cy={pos.y}
                     r="13"
-                    fill={isDeviated ? 'rgba(249,115,22,0.24)' : 'rgba(59,130,246,0.26)'}
+                    fill={isDeviated ? 'rgba(255,46,126,0.28)' : 'rgba(14,165,233,0.28)'}
                   />
                   <circle
                     cx={pos.x}
                     cy={pos.y}
                     r="7"
-                    fill={isDeviated ? '#F97316' : '#2563EB'}
+                    fill={isDeviated ? '#FF2E7E' : '#007BA7'}
                     stroke="#FFFFFF"
                     strokeWidth="2"
                   />
@@ -931,19 +931,19 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
 
         <div className="flex items-center justify-between text-xs text-slate-400 font-mono-tabular">
           <span className="flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+            <Compass className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
             {currentGps
               ? `${currentGps.lat.toFixed(4)}, ${currentGps.lng.toFixed(4)}`
               : 'Waiting for GPS fix'}
           </span>
-          <span>{route ? `Bus ${route.routeNumber}` : 'Ready'}</span>
+          <span className="text-[#FF4D94]">{route ? `Bus ${route.routeNumber}` : 'Ready'}</span>
         </div>
       </div>
     );
   };
 
   return (
-    <div className="flex flex-col w-full h-[330px] sm:h-[390px] lg:h-[470px] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+    <div className="flex flex-col w-full h-[330px] sm:h-[390px] lg:h-[470px] rounded-3xl overflow-hidden border border-slate-200 dark:border-[#1B2336] bg-[#000000]">
       <div className="relative flex-1 min-h-0 w-full">
         {showOfflineSchematic ? (
           renderOfflineSchematic()
@@ -982,16 +982,16 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
             <div
               role="group"
               aria-label={language === 'ta' ? 'வரைபட அடுக்கு தேர்வு' : 'Map layer toggle'}
-              className="absolute top-3 left-3 z-10 inline-flex items-center rounded-xl bg-[#07090F]/90 backdrop-blur-md border border-slate-700/80 p-1 shadow-lg"
+              className="absolute top-3 left-3 z-10 inline-flex items-center rounded-xl bg-[#000000]/90 backdrop-blur-md border border-[#1B2336] p-1 shadow-lg"
             >
               <button
                 type="button"
                 onClick={() => setMapLayer('roadmap')}
                 aria-pressed={mapLayer === 'roadmap'}
-                className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E7E] ${
                   mapLayer === 'roadmap'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+                    ? 'bg-[#007BA7] text-white shadow-sm'
+                    : 'text-slate-300 hover:text-white hover:bg-[#0D1320]'
                 }`}
               >
                 <MapIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1001,10 +1001,10 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
                 type="button"
                 onClick={() => setMapLayer('hybrid')}
                 aria-pressed={mapLayer === 'hybrid'}
-                className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E7E] ${
                   mapLayer === 'hybrid'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+                    ? 'bg-[#007BA7] text-white shadow-sm'
+                    : 'text-slate-300 hover:text-white hover:bg-[#0D1320]'
                 }`}
               >
                 <Satellite className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1021,9 +1021,9 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
                     ? 'ஆஃப்லைன் வெக்டர் டைல்களை சேமி'
                     : 'Cache offline vector tiles in IndexedDB'
                 }
-                className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#07090F]/90 backdrop-blur-md border border-slate-700/80 text-xs font-semibold text-slate-200 hover:border-lime-400 flex items-center gap-1.5 shadow-lg transition-colors disabled:opacity-65"
+                className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#000000]/90 backdrop-blur-md border border-[#1B2336] text-xs font-semibold text-slate-200 hover:border-[#FF2E7E] flex items-center gap-1.5 shadow-lg transition-colors disabled:opacity-65"
               >
-                <Database className="w-3.5 h-3.5 text-lime-400 shrink-0" aria-hidden="true" />
+                <Database className="w-3.5 h-3.5 text-[#FF4D94] shrink-0" aria-hidden="true" />
                 <span className="font-mono-tabular whitespace-nowrap">
                   {cachingTiles
                     ? language === 'ta'
@@ -1036,7 +1036,7 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
               </button>
             </div>
             {walkRouteLabel && tempOverride && (
-              <div className="absolute bottom-20 left-3 z-10 rounded-xl bg-[#07090F]/90 border border-lime-400/50 px-3 py-1.5 text-xs text-lime-300 flex items-center gap-1.5">
+              <div className="absolute bottom-20 left-3 z-10 rounded-xl bg-[#000000]/90 border border-[#FF2E7E]/60 px-3 py-1.5 text-xs text-[#FF4D94] flex items-center gap-1.5">
                 <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Walk to temp stop: {walkRouteLabel}</span>
               </div>
@@ -1059,17 +1059,17 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
           className={`pointer-events-none absolute z-10 ${
             showOfflineSchematic ? 'bottom-11 right-3' : 'bottom-7 left-3'
           } rounded-xl ${
-            batterySaver ? 'bg-[#07090F]/95' : 'bg-[#07090F]/90 backdrop-blur-md'
-          } border border-slate-700/80 px-3 py-2 shadow-lg flex items-center gap-2.5`}
+            batterySaver ? 'bg-[#000000]/95' : 'bg-[#000000]/90 backdrop-blur-md'
+          } border border-[#1B2336] px-3 py-2 shadow-lg flex items-center gap-2.5`}
         >
           <Gauge
             className={`w-4 h-4 shrink-0 ${
               speedInfo.speedKmh === null
                 ? 'text-slate-400'
                 : speedInfo.speedKmh >= 12
-                ? 'text-lime-400'
+                ? 'text-[#38BDF8]'
                 : speedInfo.speedKmh > 0
-                ? 'text-amber-400'
+                ? 'text-[#FF4D94]'
                 : 'text-slate-400'
             }`}
             aria-hidden="true"
@@ -1097,10 +1097,10 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
       {/* Clear Marker Legend for Boarding, Current Position & Destination */}
       <div
         aria-label={language === 'ta' ? 'வரைபட குறியீடு விளக்கம்' : 'Map marker legend'}
-        className="shrink-0 bg-[#07090F] border-t border-slate-800 px-3.5 py-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-300"
+        className="shrink-0 bg-[#000000] border-t border-[#1B2336] px-3.5 py-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-300"
       >
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded bg-sky-400 text-slate-950 flex items-center justify-center">
+          <span className="w-4 h-4 rounded bg-[#38BDF8] text-black flex items-center justify-center">
             <BusFront className="w-2.5 h-2.5" aria-hidden="true" />
           </span>
           <span>{language === 'ta' ? 'ஏறுமிடம்' : 'Boarding Stop'}</span>
@@ -1108,7 +1108,7 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
         <span className="inline-flex items-center gap-1.5">
           <span
             className={`w-4 h-4 rounded-full border border-white flex items-center justify-center ${
-              isDeviated ? 'bg-orange-500' : 'bg-blue-600'
+              isDeviated ? 'bg-[#FF2E7E]' : 'bg-[#007BA7]'
             }`}
           >
             <Navigation className="w-2.5 h-2.5 text-white fill-white" aria-hidden="true" />
@@ -1116,14 +1116,14 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
           <span>{language === 'ta' ? 'தற்போதைய இடம்' : 'Current Position'}</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded bg-lime-400 text-slate-950 flex items-center justify-center">
+          <span className="w-4 h-4 rounded bg-[#FF2E7E] text-black flex items-center justify-center">
             <Flag className="w-2.5 h-2.5" aria-hidden="true" />
           </span>
           <span>{language === 'ta' ? 'இறங்கும் இலக்கு' : 'Destination Stop'}</span>
         </span>
         {tempOverride && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-4 h-4 rounded bg-yellow-400 text-slate-950 flex items-center justify-center">
+            <span className="w-4 h-4 rounded bg-yellow-400 text-black flex items-center justify-center">
               <MapPin className="w-2.5 h-2.5" aria-hidden="true" />
             </span>
             <span>{language === 'ta' ? 'தற்காலிக மாற்றம்' : 'Temp Stop'}</span>

@@ -68,9 +68,9 @@ export const AuthorityAlertBar: React.FC<AuthorityAlertBarProps> = ({
     }
     return {
       container:
-        'bg-blue-50 dark:bg-blue-950/40 border-blue-300 dark:border-blue-700/70 text-blue-950 dark:text-blue-100',
-      label: 'text-blue-700 dark:text-blue-300',
-      iconBg: 'bg-blue-600 text-white',
+        'bg-[#007BA7]/10 dark:bg-[#007BA7]/20 border-[#007BA7]/50 text-[#004A66] dark:text-[#E0F2FE]',
+      label: 'text-[#007BA7] dark:text-[#38BDF8]',
+      iconBg: 'bg-[#007BA7] text-white',
     };
   };
 

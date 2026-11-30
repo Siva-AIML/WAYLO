@@ -91,10 +91,10 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
     if (personalizedShortcuts.length === 0) return null;
 
     return (
-      <section className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+      <section className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold flex items-center gap-2">
-            <History className="w-4 h-4 text-lime-600 dark:text-lime-400" aria-hidden="true" />
+            <History className="w-4 h-4 text-[#C81259] dark:text-[#FF4D94]" aria-hidden="true" />
             <span>
               {settings.language === 'ta'
                 ? 'உங்கள் சேமித்த வழிகளிலிருந்து பரிந்துரைகள்'
@@ -112,7 +112,7 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
               key={item.stop.id}
               type="button"
               onClick={() => onSelectShortcutStop(item.stop)}
-              className="min-h-[56px] p-3.5 rounded-2xl bg-slate-50 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-left transition-colors"
+              className="min-h-[56px] p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] hover:border-[#007BA7] text-left transition-colors"
             >
               <p className="font-semibold text-sm truncate">
                 {settings.language === 'ta' ? item.stop.nameTa : item.stop.nameEn}
@@ -130,10 +130,10 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
   if (!topPick) return null;
 
   return (
-    <section className="rounded-3xl bg-white dark:bg-[#0E131F] border border-lime-500/50 p-5 space-y-4">
+    <section className="rounded-3xl bg-white dark:bg-[#080A10] border border-[#FF2E7E]/50 p-5 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold text-lime-700 dark:text-lime-400 flex items-center gap-1.5">
+          <p className="text-xs font-semibold text-[#C81259] dark:text-[#FF4D94] flex items-center gap-1.5">
             <Sparkles className="w-4 h-4" aria-hidden="true" />
             <span>
               {settings.language === 'ta'
@@ -142,7 +142,7 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
             </span>
           </p>
           <div className="flex items-baseline gap-2.5 mt-1">
-            <span className="font-mono-tabular text-2xl font-bold text-blue-600 dark:text-blue-400">
+            <span className="font-mono-tabular text-2xl font-bold text-[#007BA7] dark:text-[#38BDF8]">
               {topPick.route.routeNumber}
             </span>
             <span className="font-display text-lg font-bold">
@@ -152,7 +152,7 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
             </span>
           </div>
         </div>
-        <span className="font-mono-tabular text-sm font-bold text-lime-700 dark:text-lime-400 shrink-0">
+        <span className="font-mono-tabular text-sm font-bold text-[#C81259] dark:text-[#FF4D94] shrink-0">
           {topPick.score}/100
         </span>
       </div>
@@ -199,7 +199,7 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
             onClick={() =>
               onSelectRecommendation(topPick.route, topPick.suggestedBoardingStop!)
             }
-            className="flex-1 min-h-[48px] px-4 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-display font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+            className="flex-1 min-h-[48px] px-4 rounded-xl bg-[#FF2E7E] hover:bg-[#FF4D94] text-black font-display font-bold text-sm flex items-center justify-center gap-2 transition-colors"
           >
             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>
@@ -215,7 +215,7 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
             type="button"
             disabled={!isOnline || loadingAi}
             onClick={() => runGroundedAnalysis('maps')}
-            className="min-h-[48px] px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50"
+            className="min-h-[48px] px-3.5 rounded-xl bg-slate-100 dark:bg-[#111726] hover:bg-[#007BA7] hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50"
           >
             <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="whitespace-nowrap">Maps Grounding</span>
@@ -224,7 +224,7 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
             type="button"
             disabled={!isOnline || loadingAi}
             onClick={() => runGroundedAnalysis('search')}
-            className="min-h-[48px] px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50"
+            className="min-h-[48px] px-3.5 rounded-xl bg-slate-100 dark:bg-[#111726] hover:bg-[#007BA7] hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50"
           >
             <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="whitespace-nowrap">Search Grounding</span>
@@ -233,7 +233,7 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
       </div>
 
       {loadingAi && (
-        <p className="text-xs text-blue-600 dark:text-blue-400">
+        <p className="text-xs text-[#007BA7] dark:text-[#38BDF8]">
           Analyzing route corridors with Gemini ({groundingMode === 'maps' ? 'Google Maps' : 'Google Search'} grounding)…
         </p>
       )}
@@ -245,7 +245,7 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
       )}
 
       {aiAnalysis && (
-        <div className="rounded-2xl bg-slate-50 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+        <div className="rounded-2xl bg-slate-50 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] p-4 space-y-2.5">
           <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono-tabular">
             <span>
               Gemini Grounded Insight · {groundingMode === 'maps' ? 'Google Maps' : 'Google Search'}
@@ -256,14 +256,14 @@ export const RouteRecommendationPanel: React.FC<RouteRecommendationPanelProps> =
             {aiAnalysis}
           </p>
           {aiLinks.length > 0 && (
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3">
+            <div className="pt-2 border-t border-slate-200 dark:border-[#1B2336] flex flex-wrap gap-3">
               {aiLinks.map((link) => (
                 <a
                   key={link.uri}
                   href={link.uri}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+                  className="text-xs text-[#007BA7] dark:text-[#38BDF8] hover:underline inline-flex items-center gap-1"
                 >
                   <span>{link.title}</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />

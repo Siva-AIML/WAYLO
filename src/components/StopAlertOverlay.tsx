@@ -52,15 +52,15 @@ export const StopAlertOverlay: React.FC<StopAlertOverlayProps> = ({
       <div
         className={`w-full max-w-lg rounded-3xl border p-6 space-y-5 ${
           isFinal
-            ? 'bg-[#07090F] border-lime-400 text-slate-100'
-            : 'bg-white dark:bg-[#0E131F] border-blue-500 text-slate-950 dark:text-slate-100'
+            ? 'bg-[#000000] border-[#FF2E7E] text-slate-100'
+            : 'bg-white dark:bg-[#080A10] border-[#007BA7] text-slate-950 dark:text-slate-100'
         }`}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div
               className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
-                isFinal ? 'bg-lime-400 text-slate-950' : 'bg-blue-600 text-white'
+                isFinal ? 'bg-[#FF2E7E] text-black' : 'bg-[#007BA7] text-white'
               }`}
             >
               <BellRing className="w-6 h-6" aria-hidden="true" />
@@ -69,7 +69,7 @@ export const StopAlertOverlay: React.FC<StopAlertOverlayProps> = ({
               <p
                 id="stop-alert-heading"
                 className={`font-display text-xl font-bold ${
-                  isFinal ? 'text-lime-400' : 'text-blue-600 dark:text-blue-400'
+                  isFinal ? 'text-[#FF4D94]' : 'text-[#007BA7] dark:text-[#38BDF8]'
                 }`}
               >
                 {isFinal ? t.finalStopAlertTitle : t.approachingStopTitle}
@@ -84,13 +84,13 @@ export const StopAlertOverlay: React.FC<StopAlertOverlayProps> = ({
             type="button"
             onClick={onReplayVoice}
             aria-label={t.replayVoice}
-            className="min-h-[44px] min-w-[44px] rounded-xl bg-slate-800 text-slate-100 flex items-center justify-center hover:bg-slate-700 transition-colors"
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#111726] text-slate-100 flex items-center justify-center hover:bg-[#1B2336] transition-colors"
           >
             <Volume2 className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="py-4 border-y border-slate-200 dark:border-slate-800">
+        <div className="py-4 border-y border-slate-200 dark:border-[#1B2336]">
           <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
             {t.destinationStop}
           </p>
@@ -125,7 +125,7 @@ export const StopAlertOverlay: React.FC<StopAlertOverlayProps> = ({
                 <AlarmClock className="w-4 h-4 text-red-400 shrink-0" aria-hidden="true" />
                 <span>{t.wakeMeUpActiveTitle}</span>
               </span>
-              <span className="font-mono-tabular font-bold text-lime-300">
+              <span className="font-mono-tabular font-bold text-[#FF4D94]">
                 Tier {alarmStatus.tier}/4 · {alarmStatus.elapsedSeconds}s
               </span>
             </div>
@@ -144,7 +144,7 @@ export const StopAlertOverlay: React.FC<StopAlertOverlayProps> = ({
         )}
 
         {isFinal && repeatSecondsLeft !== null && !alarmStatus.active && (
-          <p className="text-xs font-mono-tabular text-lime-300">
+          <p className="text-xs font-mono-tabular text-[#FF4D94]">
             {t.repeatAlertWarning} ({repeatSecondsLeft}s)
           </p>
         )}
@@ -153,7 +153,7 @@ export const StopAlertOverlay: React.FC<StopAlertOverlayProps> = ({
           <button
             type="button"
             onClick={onGotDown}
-            className="w-full min-h-[56px] rounded-2xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-display font-bold text-lg flex items-center justify-center gap-2 transition-colors active:scale-[0.99]"
+            className="w-full min-h-[56px] rounded-2xl bg-[#FF2E7E] hover:bg-[#FF4D94] text-black font-display font-bold text-lg flex items-center justify-center gap-2 transition-colors active:scale-[0.99]"
           >
             <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             <span>{t.iGotDown}</span>
@@ -165,7 +165,7 @@ export const StopAlertOverlay: React.FC<StopAlertOverlayProps> = ({
             className={`w-full min-h-[48px] rounded-2xl font-semibold text-sm transition-colors ${
               isFinal && alarmStatus.active
                 ? 'bg-red-600 hover:bg-red-500 text-white'
-                : 'bg-slate-800 hover:bg-slate-700 text-white'
+                : 'bg-[#111726] hover:bg-[#1B2336] text-white'
             }`}
           >
             {isFinal && alarmStatus.active ? t.wakeMeUpStopAlarm : t.acknowledgeAlert}

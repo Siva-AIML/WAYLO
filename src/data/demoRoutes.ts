@@ -2,6 +2,8 @@ import type {
   AuthorityAlert,
   BusRoute,
   BusStop,
+  CrowdednessLevel,
+  CrowdednessReport,
   DiversionReport,
   TemporaryStopOverride,
 } from '../types/transit.ts';
@@ -588,5 +590,82 @@ export const INITIAL_AUTHORITY_ALERTS: AuthorityAlert[] = [
     issuedAt: '2026-11-28T07:45:00Z',
     active: true,
   },
+];
+
+function makeSeedCrowd(
+  id: string,
+  routeId: string,
+  routeNumber: string,
+  level: CrowdednessLevel,
+  localHour: number,
+  daysAgo: number
+): CrowdednessReport {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  d.setHours(localHour, 15, 0, 0);
+  return {
+    id,
+    routeId,
+    routeNumber,
+    level,
+    localHour,
+    createdAt: d.toISOString(),
+    synced: true,
+  };
+}
+
+export const INITIAL_CROWDEDNESS_REPORTS: CrowdednessReport[] = [
+  // 29C: Very crowded morning/evening peak, calm 10 AM - 12 PM & midday
+  makeSeedCrowd('seed-c-29c-1', 'mtc-29c-tnagar', '29C', 'high', 8, 5),
+  makeSeedCrowd('seed-c-29c-2', 'mtc-29c-tnagar', '29C', 'high', 9, 4),
+  makeSeedCrowd('seed-c-29c-3', 'mtc-29c-tnagar', '29C', 'low', 10, 4),
+  makeSeedCrowd('seed-c-29c-4', 'mtc-29c-tnagar', '29C', 'low', 11, 2),
+  makeSeedCrowd('seed-c-29c-5', 'mtc-29c-tnagar', '29C', 'low', 11, 1),
+  makeSeedCrowd('seed-c-29c-6', 'mtc-29c-tnagar', '29C', 'medium', 14, 3),
+  makeSeedCrowd('seed-c-29c-7', 'mtc-29c-tnagar', '29C', 'high', 18, 2),
+  makeSeedCrowd('seed-c-29c-8', 'mtc-29c-tnagar', '29C', 'high', 19, 1),
+
+  // 47A: Best 6 AM - 8 AM or late evening, busy 5 PM - 8 PM
+  makeSeedCrowd('seed-c-47a-1', 'mtc-47a-tnagar', '47A', 'low', 7, 5),
+  makeSeedCrowd('seed-c-47a-2', 'mtc-47a-tnagar', '47A', 'low', 7, 2),
+  makeSeedCrowd('seed-c-47a-3', 'mtc-47a-tnagar', '47A', 'medium', 9, 3),
+  makeSeedCrowd('seed-c-47a-4', 'mtc-47a-tnagar', '47A', 'medium', 13, 2),
+  makeSeedCrowd('seed-c-47a-5', 'mtc-47a-tnagar', '47A', 'high', 17, 2),
+  makeSeedCrowd('seed-c-47a-6', 'mtc-47a-tnagar', '47A', 'high', 18, 1),
+  makeSeedCrowd('seed-c-47a-7', 'mtc-47a-tnagar', '47A', 'low', 20, 1),
+
+  // E18X: Low midday (12-16)
+  makeSeedCrowd('seed-c-e18x-1', 'mtc-e18x-tnagar', 'E18X', 'high', 8, 3),
+  makeSeedCrowd('seed-c-e18x-2', 'mtc-e18x-tnagar', 'E18X', 'low', 13, 2),
+  makeSeedCrowd('seed-c-e18x-3', 'mtc-e18x-tnagar', 'E18X', 'low', 14, 1),
+  makeSeedCrowd('seed-c-e18x-4', 'mtc-e18x-tnagar', 'E18X', 'medium', 18, 1),
+
+  // 21G: Best 12 PM - 4 PM
+  makeSeedCrowd('seed-c-21g-1', 'mtc-21g-adyar', '21G', 'high', 9, 4),
+  makeSeedCrowd('seed-c-21g-2', 'mtc-21g-adyar', '21G', 'low', 13, 3),
+  makeSeedCrowd('seed-c-21g-3', 'mtc-21g-adyar', '21G', 'low', 15, 2),
+  makeSeedCrowd('seed-c-21g-4', 'mtc-21g-adyar', '21G', 'high', 18, 1),
+
+  // 5B: Best 10 AM - 12 PM
+  makeSeedCrowd('seed-c-5b-1', 'mtc-5b-adyar', '5B', 'high', 8, 3),
+  makeSeedCrowd('seed-c-5b-2', 'mtc-5b-adyar', '5B', 'low', 10, 2),
+  makeSeedCrowd('seed-c-5b-3', 'mtc-5b-adyar', '5B', 'low', 11, 1),
+  makeSeedCrowd('seed-c-5b-4', 'mtc-5b-adyar', '5B', 'medium', 17, 1),
+
+  // 15F: Best 20:00 - 23:00 or 10:00 - 12:00
+  makeSeedCrowd('seed-c-15f-1', 'mtc-15f-koyambedu', '15F', 'high', 9, 3),
+  makeSeedCrowd('seed-c-15f-2', 'mtc-15f-koyambedu', '15F', 'low', 11, 2),
+  makeSeedCrowd('seed-c-15f-3', 'mtc-15f-koyambedu', '15F', 'low', 21, 1),
+
+  // 70V: Best 12 PM - 4 PM
+  makeSeedCrowd('seed-c-70v-1', 'mtc-70v-koyambedu', '70V', 'high', 8, 3),
+  makeSeedCrowd('seed-c-70v-2', 'mtc-70v-koyambedu', '70V', 'low', 13, 2),
+  makeSeedCrowd('seed-c-70v-3', 'mtc-70v-koyambedu', '70V', 'high', 18, 1),
+
+  // 51J & G18
+  makeSeedCrowd('seed-c-51j-1', 'mtc-51j-tambaram', '51J', 'high', 8, 3),
+  makeSeedCrowd('seed-c-51j-2', 'mtc-51j-tambaram', '51J', 'low', 11, 2),
+  makeSeedCrowd('seed-c-g18-1', 'mtc-g18-tambaram', 'G18', 'low', 10, 2),
+  makeSeedCrowd('seed-c-g18-2', 'mtc-g18-tambaram', 'G18', 'medium', 18, 1),
 ];
 

@@ -5,6 +5,7 @@ import type {
   GpsReading,
   LatLng,
   LiveDelayEstimation,
+  SupportedLanguage,
 } from '../types/transit.ts';
 
 const EARTH_RADIUS_M = 6371000;
@@ -58,15 +59,25 @@ export function distanceToPolylineMeters(point: LatLng, polyline: LatLng[]): num
   return min;
 }
 
+const DISTANCE_UNITS: Record<SupportedLanguage, { km: string; m: string }> = {
+  en: { km: 'km', m: 'm' },
+  ta: { km: 'கி.மீ', m: 'மீ' },
+  hi: { km: 'किमी', m: 'मी' },
+  te: { km: 'కి.మీ', m: 'మీ' },
+  kn: { km: 'ಕಿ.ಮೀ', m: 'ಮೀ' },
+  ml: { km: 'കി.മീ', m: 'മീ' },
+};
+
 /** Format meters cleanly for Indian commuters */
-export function formatDistance(meters: number, lang: 'en' | 'ta'): string {
+export function formatDistance(meters: number, lang: SupportedLanguage): string {
   if (!Number.isFinite(meters)) return '--';
+  const unit = DISTANCE_UNITS[lang] ?? DISTANCE_UNITS.en;
   if (meters >= 1000) {
     const km = (meters / 1000).toFixed(1);
-    return lang === 'ta' ? `${km} கி.மீ` : `${km} km`;
+    return `${km} ${unit.km}`;
   }
   const rounded = Math.max(10, Math.round(meters / 10) * 10);
-  return lang === 'ta' ? `${rounded} மீ` : `${rounded} m`;
+  return `${rounded} ${unit.m}`;
 }
 
 /**

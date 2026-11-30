@@ -272,7 +272,7 @@ class WakeUpAlarmEngine {
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: 'Wake Me Up — Final Stop Alarm',
-          artist: options?.stopName ?? 'Smart Stop Guardian',
+          artist: options?.stopName ?? 'WAYLO',
           album: 'Approaching Destination (200m)',
         });
         navigator.mediaSession.playbackState = 'playing';

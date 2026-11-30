@@ -1,7 +1,7 @@
-import type { FutureIndianLanguage, SupportedLanguage } from '../types/transit.ts';
+import type { SupportedLanguage } from '../types/transit.ts';
 
 export const EXTENSIBLE_INDIAN_LANGUAGES: {
-  code: SupportedLanguage | FutureIndianLanguage;
+  code: SupportedLanguage;
   nativeLabel: string;
   englishLabel: string;
   speechLocale: string;
@@ -9,10 +9,10 @@ export const EXTENSIBLE_INDIAN_LANGUAGES: {
 }[] = [
   { code: 'en', nativeLabel: 'English (India)', englishLabel: 'English', speechLocale: 'en-IN', status: 'active' },
   { code: 'ta', nativeLabel: 'தமிழ்', englishLabel: 'Tamil', speechLocale: 'ta-IN', status: 'active' },
-  { code: 'hi', nativeLabel: 'हिन्दी', englishLabel: 'Hindi', speechLocale: 'hi-IN', status: 'architecture_ready' },
-  { code: 'te', nativeLabel: 'తెలుగు', englishLabel: 'Telugu', speechLocale: 'te-IN', status: 'architecture_ready' },
-  { code: 'kn', nativeLabel: 'ಕನ್ನಡ', englishLabel: 'Kannada', speechLocale: 'kn-IN', status: 'architecture_ready' },
-  { code: 'ml', nativeLabel: 'മലയാളം', englishLabel: 'Malayalam', speechLocale: 'ml-IN', status: 'architecture_ready' },
+  { code: 'hi', nativeLabel: 'हिन्दी', englishLabel: 'Hindi', speechLocale: 'hi-IN', status: 'active' },
+  { code: 'te', nativeLabel: 'తెలుగు', englishLabel: 'Telugu', speechLocale: 'te-IN', status: 'active' },
+  { code: 'kn', nativeLabel: 'ಕನ್ನಡ', englishLabel: 'Kannada', speechLocale: 'kn-IN', status: 'active' },
+  { code: 'ml', nativeLabel: 'മലയാളം', englishLabel: 'Malayalam', speechLocale: 'ml-IN', status: 'active' },
 ];
 
 export interface TranslationBundle {
@@ -135,6 +135,19 @@ export interface TranslationBundle {
   savedRoutesTitle: string;
   savedRoutesEmpty: string;
   startOfflineTracking: string;
+  optimalBoardingTitle: string;
+  optimalBoardingAvoidPeak: string;
+  optimalBoardingNoData: string;
+  commuterDashboardTitle: string;
+  totalKmThisMonthLabel: string;
+  tripsThisMonthLabel: string;
+  topRouteLabel: string;
+  routeFrequencyTab: string;
+  dailyDistanceTab: string;
+  commuterDashboardEmpty: string;
+  loadSampleCommuteBtn: string;
+  clearSampleCommuteBtn: string;
+  sampleCommuteNotice: string;
   reportsTitle: string;
   riderReportTab: string;
   authorityAdminTab: string;
@@ -158,6 +171,7 @@ export interface TranslationBundle {
   estimatedFareLabel: string;
   fareSamplePreview: (km: number, fare: number, rate: number) => string;
   languageRoadmap: string;
+  voiceTestSample: string;
   voiceConfirmRoute: (bus: string, dest: string) => string;
   voiceAlertEarly: (dist: number, stop: string) => string;
   voiceAlertApproaching: (dist: number, stop: string) => string;
@@ -166,9 +180,8 @@ export interface TranslationBundle {
   voiceGotDown: (stop: string) => string;
 }
 
-export const TRANSLATIONS: Record<SupportedLanguage, TranslationBundle> = {
-  en: {
-    appName: 'Smart Stop Guardian',
+const EN_BUNDLE: TranslationBundle = {
+    appName: 'WAYLO',
     tagline: 'Voice-first bus travel assistant for Indian commuters',
     navHome: 'Search',
     navTrack: 'Track',
@@ -181,7 +194,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationBundle> = {
     chooseLanguage: 'Choose your primary language',
     permissionsNote:
       'Microphone and GPS location are requested only when you tap Speak or Start Tracking.',
-    continueToApp: 'Start Using Guardian',
+    continueToApp: 'Start Using WAYLO',
     speakDestination: 'Tap to Speak Destination',
     listeningPrompt: 'Listening… Say e.g. "T. Nagar", "Adyar", or "Tambaram"',
     stopListening: 'Stop Listening',
@@ -295,17 +308,32 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationBundle> = {
     savedRoutesTitle: 'Saved Offline Routes',
     savedRoutesEmpty: 'No routes saved offline yet. Save any bus route to track without internet.',
     startOfflineTracking: 'Track Offline',
+    optimalBoardingTitle: 'Optimal Boarding Time',
+    optimalBoardingAvoidPeak: 'Avoid peak congestion',
+    optimalBoardingNoData:
+      'Not enough historical crowdedness reports yet — report crowd levels after rides to unlock departure insights.',
+    commuterDashboardTitle: 'Commuter Dashboard',
+    totalKmThisMonthLabel: 'Total Distance This Month',
+    tripsThisMonthLabel: 'Trips This Month',
+    topRouteLabel: 'Top Route',
+    routeFrequencyTab: 'Route Frequency',
+    dailyDistanceTab: 'Daily Distance',
+    commuterDashboardEmpty:
+      'Complete a bus ride and tap I Got Down to track your monthly distance and route frequency trends.',
+    loadSampleCommuteBtn: 'Preview Sample Month',
+    clearSampleCommuteBtn: 'Clear Sample',
+    sampleCommuteNotice: 'Showing sample demo commute trends (your real rides remain separate).',
     reportsTitle: 'Diversions & Authority Stop Updates',
     riderReportTab: 'Report Diversion',
     authorityAdminTab: 'Authority Stop Admin',
     submitReport: 'Submit Rider Report',
-    settingsTitle: 'Guardian Settings',
+    settingsTitle: 'WAYLO Settings',
     voiceGuidance: 'Spoken Voice Alerts',
     voiceVolume: 'Alert Volume',
     vibrationAlerts: 'Haptic Vibration Alerts',
     alertThresholds: 'Alert Distances Before Stop',
     appearance: 'Display Contrast Theme',
-    darkMode: 'Midnight Dark',
+    darkMode: 'Jet Black',
     lightMode: 'Daylight Light',
     nightModeScheduleTitle: 'Auto Night Mode (Sunset–Sunrise)',
     nightModeScheduleDesc:
@@ -323,21 +351,23 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationBundle> = {
     fareSamplePreview: (km, fare, rate) =>
       `Example: ${km.toFixed(0)} km trip @ ₹${rate.toFixed(2)}/km ≈ ₹${fare}`,
     languageRoadmap: 'Indian Language Support',
+    voiceTestSample: 'Hi! I am WAYLO, your bus travel companion. I will alert you clearly before your stop.',
     voiceConfirmRoute: (bus, dest) =>
-      `Tracking started for bus ${bus} to ${dest}. We will alert you before your stop.`,
+      `Tracking started for bus ${bus} to ${dest}. I will alert you before your stop.`,
     voiceAlertEarly: (dist, stop) =>
-      `Attention. You are about ${dist} meters from ${stop}.`,
+      `Heads up. You are about ${dist} meters away from ${stop}.`,
     voiceAlertApproaching: (dist, stop) =>
       `Get ready. ${stop} is ${dist} meters ahead.`,
     voiceAlertFinal: (stop) =>
-      `Final alert! ${stop} is just ahead. Prepare to get down now and tap I Got Down.`,
+      `Final alert! ${stop} is just ahead. Please get ready to step down and tap I Got Down.`,
     voiceWrongBus: (bus) =>
-      `Warning! Your movement does not match bus ${bus} route corridor. Please check with the conductor if this bus is diverted or going a different way.`,
+      `Heads up! Your movement does not match the bus ${bus} corridor. Please check with the conductor.`,
     voiceGotDown: (stop) =>
-      `Journey completed at ${stop}. Stay safe.`,
-  },
-  ta: {
-    appName: 'ஸ்மார்ட் ஸ்டாப் கார்டியன்',
+      `Journey completed at ${stop}. Have a safe day!`,
+  };
+
+const TA_BUNDLE: TranslationBundle = {
+    appName: 'WAYLO',
     tagline: 'இந்தியப் பயணிகளுக்கான குரல் வழிப் பேருந்து உதவியாளர்',
     navHome: 'தேடு',
     navTrack: 'பயணம்',
@@ -463,6 +493,21 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationBundle> = {
     savedRoutesTitle: 'ஆஃப்லைனில் சேமித்த வழிகள்',
     savedRoutesEmpty: 'சேமிக்கப்பட்ட வழிகள் இல்லை. இணையம் இல்லாமல் பயணிக்க வழிகளைச் சேமிக்கவும்.',
     startOfflineTracking: 'ஆஃப்லைனில் தொடங்கு',
+    optimalBoardingTitle: 'சிறந்த ஏறும் நேரம்',
+    optimalBoardingAvoidPeak: 'நெரிசல் நேரத்தைத் தவிர்க்கவும்',
+    optimalBoardingNoData:
+      'பயண நேரக் கூட்டத் தரவு இன்னும் இல்லை — பயணத்திற்குப் பின் கூட்ட நிலையைப் பதிவிடவும்.',
+    commuterDashboardTitle: 'பயணிகள் புள்ளிவிவரம்',
+    totalKmThisMonthLabel: 'இந்த மாத மொத்த தூரம்',
+    tripsThisMonthLabel: 'இந்த மாத பயணங்கள்',
+    topRouteLabel: 'அதிகம் பயணித்த வழி',
+    routeFrequencyTab: 'வழித்தட எண்ணிக்கை',
+    dailyDistanceTab: 'தினசரி தூரம்',
+    commuterDashboardEmpty:
+      'மாதாந்திர தூரம் மற்றும் வழித்தடப் போக்குகளைக் காண பயணத்தை முடித்து "நான் இறங்கிவிட்டேன்" என்பதைத் தட்டவும்.',
+    loadSampleCommuteBtn: 'மாதிரி தரவைக் காட்டு',
+    clearSampleCommuteBtn: 'மாதிரியை நீக்கு',
+    sampleCommuteNotice: 'மாதிரி பயணப் போக்குகள் காட்டப்படுகின்றன.',
     reportsTitle: 'வழிமாற்றம் மற்றும் நிறுத்த மாற்றங்கள்',
     riderReportTab: 'வழிமாற்றம் புகார்',
     authorityAdminTab: 'அதிகாரி நிர்வாகம்',
@@ -473,7 +518,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationBundle> = {
     vibrationAlerts: 'அதிர்வு எச்சரிக்கை',
     alertThresholds: 'நிறுத்த எச்சரிக்கை தூரம்',
     appearance: 'திரை வண்ணம்',
-    darkMode: 'இரவு கருப்பு',
+    darkMode: 'ஜெட் கருப்பு',
     lightMode: 'பகல் வெளிச்சம்',
     nightModeScheduleTitle: 'தானியங்கி இரவு நிலை (சூரிய மறைவு–உதயம்)',
     nightModeScheduleDesc:
@@ -491,17 +536,198 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationBundle> = {
     fareSamplePreview: (km, fare, rate) =>
       `உதாரணம்: ${km.toFixed(0)} கி.மீ பயணம் @ ₹${rate.toFixed(2)}/கி.மீ ≈ ₹${fare}`,
     languageRoadmap: 'இந்திய மொழிகள் ஆதரவு',
+    voiceTestSample: 'வணக்கம்! நான் WAYLO, உங்கள் பேருந்து பயணத் தோழன். உங்கள் நிறுத்தம் வருவதற்கு முன்பு தெளிவாக நினைவூட்டுவேன்.',
     voiceConfirmRoute: (bus, dest) =>
-      `${bus} பேருந்து ${dest} நோக்கி கண்காணிப்பு தொடங்கியது. நிறுத்தத்திற்கு முன் எச்சரிக்கை வழங்கப்படும்.`,
+      `${bus} பேருந்து ${dest} நோக்கி கண்காணிப்பு தொடங்கியது. நிறுத்தத்திற்கு முன் நான் உங்களுக்கு அறிவிப்பேன்.`,
     voiceAlertEarly: (dist, stop) =>
-      `கவனம். ${stop} நிறுத்தம் சுமார் ${dist} மீட்டர் தூரத்தில் உள்ளது.`,
+      `கவனம். ${stop} நிறுத்தம் இன்னும் சுமார் ${dist} மீட்டர் தூரத்தில் உள்ளது.`,
     voiceAlertApproaching: (dist, stop) =>
-      `தயாராகுங்கள். ${stop} நிறுத்தம் இன்னும் ${dist} மீட்டரில் உள்ளது.`,
+      `தயாராகுங்கள். ${stop} நிறுத்தம் இன்னும் ${dist} மீட்டரில் வருகிறது.`,
     voiceAlertFinal: (stop) =>
       `இறுதி எச்சரிக்கை! ${stop} நிறுத்தம் வந்துவிட்டது. இப்போது இறங்கத் தயாராகுங்கள்.`,
     voiceWrongBus: (bus) =>
-      `எச்சரிக்கை! நீங்கள் பயணிக்கும் வழி ${bus} பேருந்து வழித்தடத்துடன் பொருந்தவில்லை. நடத்துனரிடம் சரிபார்க்கவும்.`,
+      `கவனம்! நீங்கள் பயணிக்கும் பாதை ${bus} பேருந்து வழித்தடத்துடன் பொருந்தவில்லை. நடத்துனரிடம் கேட்டு உறுதி செய்யுங்கள்.`,
     voiceGotDown: (stop) =>
-      `${stop} நிறுத்தத்தில் பயணம் முடிந்தது. பாதுகாப்பாகச் செல்லுங்கள்.`,
+      `${stop} நிறுத்தத்தில் பயணம் முடிந்தது. பாதுகாப்பாகச் செல்லுங்கள்!`,
+};
+
+export const TRANSLATIONS: Record<SupportedLanguage, TranslationBundle> = {
+  en: EN_BUNDLE,
+  ta: TA_BUNDLE,
+  hi: {
+    ...EN_BUNDLE,
+    tagline: 'भारतीय यात्रियों के लिए वॉइस-फर्स्ट बस यात्रा सहायक',
+    navHome: 'खोजें',
+    navTrack: 'ट्रैक',
+    navSaved: 'सहेजे गए',
+    navReports: 'अपडेट',
+    navSettings: 'सेटिंग्स',
+    onboardingTitle: 'अपना बस स्टॉप फिर कभी न चूकें।',
+    onboardingSubtitle:
+      'अपनी भाषा में गंतव्य बोलें, सही बस रूट की पुष्टि करें, और उतरने से पहले स्पष्ट आवाज़ व वाइब्रेशन अलर्ट पाएं।',
+    chooseLanguage: 'अपनी पसंदीदा भाषा चुनें',
+    continueToApp: 'WAYLO शुरू करें',
+    speakDestination: 'बोलकर गंतव्य खोजें',
+    listeningPrompt: 'सुन रहा हूँ… जैसे "T. Nagar", "Adyar" या "Tambaram" बोलें',
+    stopListening: 'सुनना बंद करें',
+    typeDestinationPlaceholder: 'या स्टॉप का नाम लिखें (जैसे T. Nagar, Adyar)',
+    searchButton: 'बस खोजें',
+    popularStops: 'लोकप्रिय स्टॉप',
+    confirmRouteCta: 'बस कन्फर्म करें और ट्रैक शुरू करें',
+    approachingStopTitle: 'आपका स्टॉप आने वाला है',
+    finalStopAlertTitle: 'अब उतरने के लिए तैयार हो जाएं',
+    acknowledgeAlert: 'मैंने अलर्ट सुन लिया',
+    iGotDown: 'मैं उतर गया',
+    replayVoice: 'आवाज़ फिर सुनें',
+    settingsTitle: 'WAYLO सेटिंग्स',
+    voiceGuidance: 'बोलकर वॉइस अलर्ट',
+    voiceVolume: 'अलर्ट आवाज़ स्तर',
+    vibrationAlerts: 'वाइब्रेशन अलर्ट',
+    languageRoadmap: 'भारतीय भाषा समर्थन',
+    voiceTestSample: 'नमस्ते! मैं WAYLO हूँ, आपका बस यात्रा साथी। आपके स्टॉप से पहले मैं आपको साफ़ आवाज़ में याद दिलाऊँगा।',
+    voiceConfirmRoute: (bus, dest) =>
+      `बस ${bus} से ${dest} के लिए ट्रैकिंग शुरू हो गई है। आपके स्टॉप से पहले मैं आपको अलर्ट करूँगा।`,
+    voiceAlertEarly: (dist, stop) =>
+      `ध्यान दें। ${stop} स्टॉप अब लगभग ${dist} मीटर दूर है।`,
+    voiceAlertApproaching: (dist, stop) =>
+      `तैयार हो जाइए। ${stop} स्टॉप बस ${dist} मीटर आगे है।`,
+    voiceAlertFinal: (stop) =>
+      `अंतिम अलर्ट! ${stop} स्टॉप बस आने वाला है। कृपया उतरने की तैयारी करें और मैं उतर गया दबाएँ।`,
+    voiceWrongBus: (bus) =>
+      `सावधान! आपकी दिशा बस ${bus} के रूट से मेल नहीं खा रही है। कृपया कंडक्टर से पूछकर जांच करें।`,
+    voiceGotDown: (stop) =>
+      `${stop} पर आपकी यात्रा पूरी हुई। सुरक्षित रहें!`,
+  },
+  te: {
+    ...EN_BUNDLE,
+    tagline: 'భారతీయ ప్రయాణికుల కోసం వాయిస్-ఫస్ట్ బస్సు సహాయకుడు',
+    navHome: 'వెతకండి',
+    navTrack: 'ట్రాక్',
+    navSaved: 'సేవ్ చేసినవి',
+    navReports: 'అప్‌డేట్స్',
+    navSettings: 'సెట్టింగ్స్',
+    onboardingTitle: 'మీ బస్సు స్టాప్‌ను మళ్లీ ఎప్పుడూ మిస్ అవ్వకండి.',
+    onboardingSubtitle:
+      'మీ భాషలో గమ్యాన్ని చెప్పండి, సరైన బస్సు రూట్‌ను నిర్ధారించి, దిగే ముందు వాయిస్ మరియు వైబ్రేషన్ అలర్ట్ పొందండి.',
+    chooseLanguage: 'మీ భాషను ఎంచుకోండి',
+    continueToApp: 'WAYLO ప్రారంభించండి',
+    speakDestination: 'మాట్లాడి గమ్యం వెతకండి',
+    listeningPrompt: 'వింటున్నాను… ఉదా. "T. Nagar" లేదా "Adyar" అని చెప్పండి',
+    stopListening: 'ఆపండి',
+    typeDestinationPlaceholder: 'లేదా స్టాప్ పేరు టైప్ చేయండి',
+    searchButton: 'బస్సులు వెతకండి',
+    popularStops: 'ప్రముఖ స్టాప్‌లు',
+    confirmRouteCta: 'బస్సు నిర్ధారించి ట్రాక్ ప్రారంభించండి',
+    approachingStopTitle: 'మీ స్టాప్ దగ్గర పడుతోంది',
+    finalStopAlertTitle: 'ఇప్పుడు దిగడానికి సిద్ధంగా ఉండండి',
+    acknowledgeAlert: 'నేను అలర్ట్ విన్నాను',
+    iGotDown: 'నేను దిగిపోయాను',
+    replayVoice: 'మళ్లీ వినండి',
+    settingsTitle: 'WAYLO సెట్టింగ్స్',
+    voiceGuidance: 'వాయిస్ అలర్ట్స్',
+    voiceVolume: 'వాయిస్ వాల్యూమ్',
+    vibrationAlerts: 'వైబ్రేషన్ అలర్ట్స్',
+    languageRoadmap: 'భారతీయ భాషల మద్దతు',
+    voiceTestSample: 'నమస్కారం! నేను WAYLO, మీ బస్సు ప్రయాణ సహాయకుడిని. మీ స్టాప్ వచ్చే ముందు స్పష్టంగా గుర్తు చేస్తాను.',
+    voiceConfirmRoute: (bus, dest) =>
+      `బస్సు ${bus} ${dest} వైపు ట్రాకింగ్ ప్రారంభమైంది. మీ స్టాప్ రాకముందే నేను అలర్ట్ ఇస్తాను.`,
+    voiceAlertEarly: (dist, stop) =>
+      `దయచేసి గమనించండి. ${stop} స్టాప్ సుమారు ${dist} మీటర్ల దూరంలో ఉంది.`,
+    voiceAlertApproaching: (dist, stop) =>
+      `సిద్ధంగా ఉండండి. ${stop} స్టాప్ మరో ${dist} మీటర్లలో ఉంది.`,
+    voiceAlertFinal: (stop) =>
+      `చివరి అలర్ట్! ${stop} స్టాప్ ఇక్కడే ఉంది. దయచేసి దిగడానికి సిద్ధమవ్వండి.`,
+    voiceWrongBus: (bus) =>
+      `జాగ్రత్త! మీరు వెళ్తున్న దారి బస్సు ${bus} రూట్‌కు సరిపోవడం లేదు. కండక్టర్‌ను అడిగి నిర్ధారించుకోండి.`,
+    voiceGotDown: (stop) =>
+      `${stop} వద్ద ప్రయాణం పూర్తయింది. సురక్షితంగా ఉండండి!`,
+  },
+  kn: {
+    ...EN_BUNDLE,
+    tagline: 'ಭಾರತೀಯ ಪ್ರಯಾಣಿಕರಿಗೆ ಧ್ವನಿ-ಆಧಾರಿತ ಬಸ್ ಮಾರ್ಗದರ್ಶಿ',
+    navHome: 'ಹುಡುಕಿ',
+    navTrack: 'ಟ್ರ್ಯಾಕ್',
+    navSaved: 'ಉಳಿಸಿದವು',
+    navReports: 'ಮಾಹಿತಿ',
+    navSettings: 'ಸೆಟ್ಟಿಂಗ್ಸ್',
+    onboardingTitle: 'ನಿಮ್ಮ ಬಸ್ ನಿಲ್ದಾಣವನ್ನು ಇನ್ನೆಂದೂ ತಪ್ಪಿಸಿಕೊಳ್ಳಬೇಡಿ.',
+    onboardingSubtitle:
+      'ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ನಿಲ್ದಾಣವನ್ನು ಹೇಳಿ, ಸರಿಯಾದ ಬಸ್ ಮಾರ್ಗವನ್ನು ಖಚಿತಪಡಿಸಿ, ಇಳಿಯುವ ಮೊದಲು ಧ್ವನಿ ಮತ್ತು ಕಂಪನದ ಎಚ್ಚರಿಕೆ ಪಡೆಯಿರಿ.',
+    chooseLanguage: 'ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+    continueToApp: 'WAYLO ಪ್ರಾರಂಭಿಸಿ',
+    speakDestination: 'ಮಾತನಾಡಿ ಹುಡುಕಿ',
+    listeningPrompt: 'ಕೇಳುತ್ತಿದೆ… ಉದಾ. "T. Nagar" ಅಥವಾ "Adyar" ಎಂದು ಹೇಳಿ',
+    stopListening: 'ನಿಲ್ಲಿಸಿ',
+    typeDestinationPlaceholder: 'ಅಥವಾ ನಿಲ್ದಾಣದ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ',
+    searchButton: 'ಬಸ್ ಹುಡುಕಿ',
+    popularStops: 'ಪ್ರಮುಖ ನಿಲ್ದಾಣಗಳು',
+    confirmRouteCta: 'ಬಸ್ ಖಚಿತಪಡಿಸಿ ಟ್ರ್ಯಾಕ್ ಪ್ರಾರಂಭಿಸಿ',
+    approachingStopTitle: 'ನಿಮ್ಮ ನಿಲ್ದಾಣ ಹತ್ತಿರವಾಗುತ್ತಿದೆ',
+    finalStopAlertTitle: 'ಈಗ ಇಳಿಯಲು ಸಿದ್ಧರಾಗಿ',
+    acknowledgeAlert: 'ನಾನು ಎಚ್ಚರಿಕೆ ಕೇಳಿದ್ದೇನೆ',
+    iGotDown: 'ನಾನು ಇಳಿದಿದ್ದೇನೆ',
+    replayVoice: 'ಮತ್ತೆ ಕೇಳಿ',
+    settingsTitle: 'WAYLO ಸೆಟ್ಟಿಂಗ್ಸ್',
+    voiceGuidance: 'ಧ್ವನಿ ಎಚ್ಚರಿಕೆಗಳು',
+    voiceVolume: 'ಧ್ವನಿ ಮಟ್ಟ',
+    vibrationAlerts: 'ಕಂಪನ ಎಚ್ಚರಿಕೆ',
+    languageRoadmap: 'ಭಾರತೀಯ ಭಾಷಾ ಬೆಂಬಲ',
+    voiceTestSample: 'ನಮಸ್ಕಾರ! ನಾನು WAYLO, ನಿಮ್ಮ ಬಸ್ ಪ್ರಯಾಣದ ಸಹಾಯಕ. ನಿಮ್ಮ ನಿಲ್ದಾಣ ಬರುವ ಮುನ್ನ ಸ್ಪಷ್ಟವಾಗಿ ತಿಳಿಸುತ್ತೇನೆ.',
+    voiceConfirmRoute: (bus, dest) =>
+      `ಬಸ್ ${bus} ${dest} ಕಡೆಗೆ ಟ್ರ್ಯಾಕಿಂಗ್ ಪ್ರಾರಂಭವಾಗಿದೆ. ನಿಮ್ಮ ನಿಲ್ದಾಣದ ಮೊದಲು ನಾನು ನಿಮಗೆ ಎಚ್ಚರಿಸುತ್ತೇನೆ.`,
+    voiceAlertEarly: (dist, stop) =>
+      `ಗಮನಿಸಿ. ${stop} ನಿಲ್ದಾಣವು ಸುಮಾರು ${dist} ಮೀಟರ್ ದೂರದಲ್ಲಿದೆ.`,
+    voiceAlertApproaching: (dist, stop) =>
+      `ಸಿದ್ಧರಾಗಿ. ${stop} ನಿಲ್ದಾಣ ಇನ್ನು ${dist} ಮೀಟರ್ ಮುಂದೆ ಇದೆ.`,
+    voiceAlertFinal: (stop) =>
+      `ಕೊನೆಯ ಎಚ್ಚರಿಕೆ! ${stop} ನಿಲ್ದಾಣ ಬಂದಿದೆ. ದಯವಿಟ್ಟು ಇಳಿಯಲು ಸಿದ್ಧರಾಗಿ.`,
+    voiceWrongBus: (bus) =>
+      `ಎಚ್ಚರಿಕೆ! ನಿಮ್ಮ ಚಲನೆ ಬಸ್ ${bus} ಮಾರ್ಗಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಕಂಡಕ್ಟರ್ ಬಳಿ ಪರಿಶೀಲಿಸಿ.`,
+    voiceGotDown: (stop) =>
+      `${stop} ನಲ್ಲಿ ಪ್ರಯಾಣ ಪೂರ್ಣಗೊಂಡಿದೆ. ಸುರಕ್ಷಿತವಾಗಿರಿ!`,
+  },
+  ml: {
+    ...EN_BUNDLE,
+    tagline: 'ഇന്ത്യൻ യാത്രക്കാർക്കായുള്ള വോയ്‌സ് ബസ് യാത്രാ സഹായി',
+    navHome: 'തിരയുക',
+    navTrack: 'ട്രാക്ക്',
+    navSaved: 'സേവ് ചെയ്തവ',
+    navReports: 'അപ്‌ഡേറ്റുകൾ',
+    navSettings: 'സെറ്റിംഗ്സ്',
+    onboardingTitle: 'ഇനിയൊരിക്കലും നിങ്ങളുടെ ബസ് സ്റ്റോപ്പ് നഷ്ടപ്പെടുത്തരുത്.',
+    onboardingSubtitle:
+      'നിങ്ങളുടെ ഭാഷയിൽ സ്ഥലം പറയുക, ശരിയായ ബസ് റൂട്ട് ഉറപ്പാക്കുക, ഇറങ്ങുന്നതിന് മുൻപ് ശബ്ദവും വൈബ്രേഷനും ലഭിക്കുക.',
+    chooseLanguage: 'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക',
+    continueToApp: 'WAYLO തുടങ്ങുക',
+    speakDestination: 'സംസാരിച്ച് തിരയുക',
+    listeningPrompt: 'കേൾക്കുന്നു… ഉദാ. "T. Nagar" അല്ലെങ്കിൽ "Adyar" എന്ന് പറയുക',
+    stopListening: 'നിർത്തുക',
+    typeDestinationPlaceholder: 'അല്ലെങ്കിൽ സ്റ്റോപ്പിന്റെ പേര് ടൈപ്പ് ചെയ്യുക',
+    searchButton: 'ബസ് തിരയുക',
+    popularStops: 'പ്രധാന സ്റ്റോപ്പുകൾ',
+    confirmRouteCta: 'ബസ് ഉറപ്പാക്കി ട്രാക്കിംഗ് തുടങ്ങുക',
+    approachingStopTitle: 'നിങ്ങളുടെ സ്റ്റോപ്പ് അടുക്കുന്നു',
+    finalStopAlertTitle: 'ഇപ്പോൾ ഇറങ്ങാൻ തയ്യാറാകൂ',
+    acknowledgeAlert: 'ഞാൻ മുന്നറിയിപ്പ് കേട്ടു',
+    iGotDown: 'ഞാൻ ഇറങ്ങി',
+    replayVoice: 'വീണ്ടും കേൾക്കുക',
+    settingsTitle: 'WAYLO സെറ്റിംഗ്സ്',
+    voiceGuidance: 'ശബ്ദ മുന്നറിയിപ്പുകൾ',
+    voiceVolume: 'ശബ്ദത്തിന്റെ അളവ്',
+    vibrationAlerts: 'വൈബ്രേഷൻ മുന്നറിയിപ്പ്',
+    languageRoadmap: 'ഇന്ത്യൻ ഭാഷാ പിന്തുണ',
+    voiceTestSample: 'നമസ്കാരം! ഞാൻ WAYLO, നിങ്ങളുടെ ബസ് യാത്രാ സഹായിയാണ്. സ്റ്റോപ്പ് എത്തുന്നതിന് മുൻപ് ഞാൻ കൃത്യമായി അറിയിക്കും.',
+    voiceConfirmRoute: (bus, dest) =>
+      `ബസ് ${bus} ${dest}-ലേക്കുള്ള ട്രാക്കിംഗ് ആരംഭിച്ചു. സ്റ്റോപ്പ് എത്തുന്നതിന് മുൻപ് ഞാൻ അറിയിക്കാം.`,
+    voiceAlertEarly: (dist, stop) =>
+      `ശ്രദ്ധിക്കുക. ${stop} സ്റ്റോപ്പ് ഏകദേശം ${dist} മീറ്റർ അകലെയാണ്.`,
+    voiceAlertApproaching: (dist, stop) =>
+      `തയ്യാറാകൂ. ${stop} സ്റ്റോപ്പ് ഇനി ${dist} മീറ്റർ മുന്നിലാണ്.`,
+    voiceAlertFinal: (stop) =>
+      `അവസാന മുന്നറിയിപ്പ്! ${stop} സ്റ്റോപ്പ് എത്തിക്കഴിഞ്ഞു. ദയവായി ഇറങ്ങാൻ തയ്യാറാകൂ.`,
+    voiceWrongBus: (bus) =>
+      `മുന്നറിയിപ്പ്! നിങ്ങൾ പോകുന്ന വഴി ബസ് ${bus} റൂട്ടുമായി പൊരുത്തപ്പെടുന്നില്ല. ദയവായി കണ്ടക്ടറോട് ചോദിക്കുക.`,
+    voiceGotDown: (stop) =>
+      `${stop}-ൽ യാത്ര പൂർത്തിയായി. സുരക്ഷിതമായിരിക്കൂ!`,
   },
 };

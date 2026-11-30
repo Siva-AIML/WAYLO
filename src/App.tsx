@@ -9,6 +9,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { AuthorityAlertBar } from './components/AuthorityAlertBar.tsx';
+import { CommuterDashboard } from './components/CommuterDashboard.tsx';
 import { DeviationWarningOverlay } from './components/DeviationWarningOverlay.tsx';
 import { JourneyMap } from './components/JourneyMap.tsx';
 import { JourneySummaryModal } from './components/JourneySummaryModal.tsx';
@@ -23,6 +24,7 @@ import { SettingsView } from './components/SettingsView.tsx';
 import { StopAlertOverlay } from './components/StopAlertOverlay.tsx';
 import { TransitAssistantView } from './components/TransitAssistantView.tsx';
 import { VoiceSearchHome } from './components/VoiceSearchHome.tsx';
+import { WayloLogo } from './components/WayloLogo.tsx';
 import { DEMO_ROUTES, DEMO_STOPS } from './data/demoRoutes.ts';
 import { useOnlineStatus } from './hooks/useOnlineStatus.ts';
 import { TRANSLATIONS } from './i18n/translations.ts';
@@ -30,8 +32,10 @@ import { fetchMapsClientConfig } from './services/aiApi.ts';
 import {
   cancelSpokenGuidance,
   playAlertChime,
+  setPreferredVoiceName,
   speakGuidance,
   triggerHapticAlert,
+  unlockSpeechAudio,
 } from './services/speechService.ts';
 import {
   clearAuthorityAlert,
@@ -92,6 +96,7 @@ import type {
   TemporaryStopOverride,
 } from './types/transit.ts';
 import { aggregateCrowdednessByRoute } from './utils/crowdedness.ts';
+import { calculateStopToStopDistanceKm } from './utils/fare.ts';
 import {
   distanceToPolylineMeters,
   estimateLiveDelay,
@@ -270,6 +275,7 @@ export default function App() {
     } else {
       root.classList.remove('sr-assist');
     }
+    setPreferredVoiceName(settings.voiceName);
     saveSettings(settings);
   }, [settings]);
 
@@ -1170,6 +1176,18 @@ export default function App() {
       enabled: settings.voiceEnabled && !session.voiceMutedForSession,
       volume: settings.voiceVolume,
     });
+    const measuredKm =
+      summarySnapshot.distanceTraveledMeters > 100
+        ? Number((summarySnapshot.distanceTraveledMeters / 1000).toFixed(2))
+        : Number(
+            calculateStopToStopDistanceKm({
+              boardingStop: session.boardingStop,
+              destinationStop: session.destinationStop,
+              route: session.route,
+              allStops: stops,
+            }).toFixed(2)
+          );
+
     const updatedHist = recordJourneyHistory({
       routeId: session.route.id,
       routeNumber: session.route.routeNumber,
@@ -1177,6 +1195,7 @@ export default function App() {
       destinationStopId: session.destinationStop.id,
       completed: true,
       durationMins: Math.max(1, Math.round(summarySnapshot.durationMs / 60000)),
+      distanceKm: measuredKm,
     });
     setJourneyHistory(updatedHist);
     setActiveAlertStage('none');
@@ -1268,7 +1287,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={settings.batterySaver ? 'always' : 'user'}>
-      <div className="min-h-screen bg-slate-50 dark:bg-[#07090F] text-slate-950 dark:text-slate-100 pb-20 lg:pb-10">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#000000] text-slate-950 dark:text-slate-100 pb-20 lg:pb-10">
       <div role="status" aria-live="polite" className="sr-only">
         {srAnnouncement}
       </div>
@@ -1291,14 +1310,15 @@ export default function App() {
       )}
 
       {/* Compact 3-Zone Top Bar */}
-      <header className="sticky top-0 z-30 h-14 bg-white/90 dark:bg-[#07090F]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+      <header className="sticky top-0 z-30 h-14 bg-white/90 dark:bg-[#000000]/90 backdrop-blur-md border-b border-slate-200 dark:border-[#1B2336]">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
           <button
             type="button"
             onClick={() => setActiveTab('home')}
-            className="font-display text-lg font-bold tracking-tight whitespace-nowrap shrink-0 text-left"
+            aria-label={t.appName}
+            className="whitespace-nowrap shrink-0 text-left flex items-center"
           >
-            {t.appName}
+            <WayloLogo size="sm" showWordmark />
           </button>
 
           <nav
@@ -1314,7 +1334,7 @@ export default function App() {
                   onClick={() => setActiveTab(item.id)}
                   className={`py-1 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
                     active
-                      ? 'border-blue-500 text-blue-600 dark:text-blue-400 font-semibold'
+                      ? 'border-[#007BA7] dark:border-[#FF2E7E] text-[#007BA7] dark:text-[#FF4D94] font-semibold'
                       : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-100'
                   }`}
                 >
@@ -1332,7 +1352,7 @@ export default function App() {
                 language: prev.language === 'en' ? 'ta' : 'en',
               }))
             }
-            className="min-h-[38px] px-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors"
+            className="min-h-[38px] px-3.5 rounded-xl bg-[#007BA7] hover:bg-[#0090C1] text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors"
           >
             {settings.language === 'en' ? 'தமிழ்' : 'English'}
           </button>
@@ -1419,6 +1439,13 @@ export default function App() {
                     }
                   />
                 )}
+
+                <CommuterDashboard
+                  settings={settings}
+                  journeyHistory={journeyHistory}
+                  routes={routes}
+                  stops={stops}
+                />
               </>
             )}
 
@@ -1487,13 +1514,13 @@ export default function App() {
 
             {activeTab === 'guide' && (
               <div className="space-y-5">
-                <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-200 dark:bg-slate-900 w-fit">
+                <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-200 dark:bg-[#080A10] border border-transparent dark:border-[#1B2336] w-fit">
                   <button
                     type="button"
                     onClick={() => setGuideSubTab('ai')}
                     className={`min-h-[40px] px-4 rounded-lg text-xs font-semibold transition-colors ${
                       guideSubTab === 'ai'
-                        ? 'bg-white dark:bg-blue-600 text-slate-950 dark:text-white'
+                        ? 'bg-white dark:bg-[#007BA7] text-slate-950 dark:text-white'
                         : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -1504,7 +1531,7 @@ export default function App() {
                     onClick={() => setGuideSubTab('reports')}
                     className={`min-h-[40px] px-4 rounded-lg text-xs font-semibold transition-colors ${
                       guideSubTab === 'reports'
-                        ? 'bg-white dark:bg-blue-600 text-slate-950 dark:text-white'
+                        ? 'bg-white dark:bg-[#007BA7] text-slate-950 dark:text-white'
                         : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -1563,6 +1590,7 @@ export default function App() {
               <SavedRoutesView
                 settings={settings}
                 savedRoutes={savedRoutes}
+                crowdednessReports={crowdednessReports}
                 onStartTrackingSaved={(route, boarding, dest) =>
                   handleStartTracking(route, boarding, dest)
                 }
@@ -1595,7 +1623,7 @@ export default function App() {
               batterySaver={settings.batterySaver}
             />
 
-            <div className="rounded-2xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
+            <div className="rounded-2xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-4 flex items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
               <span>
                 {loadingCatalog
                   ? 'Loading transit catalog...'
@@ -1611,7 +1639,7 @@ export default function App() {
                     }`
                   : 'Select a destination to preview bus corridor on Google Maps'}
               </span>
-              <span className="font-mono-tabular shrink-0">
+              <span className="font-mono-tabular shrink-0 text-[#007BA7] dark:text-[#38BDF8]">
                 {isOnline && mapsApiKey ? 'Google Maps' : 'Offline Vector'}
               </span>
             </div>
@@ -1621,7 +1649,7 @@ export default function App() {
 
       <nav
         aria-label="Mobile bottom navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 h-16 bg-white/95 dark:bg-[#07090F]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 h-16 bg-white/95 dark:bg-[#000000]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#1B2336]"
       >
         <div className="grid grid-cols-5 h-full items-center">
           {navItems.map((item) => {
@@ -1634,7 +1662,7 @@ export default function App() {
                 onClick={() => setActiveTab(item.id)}
                 className={`h-full flex flex-col items-center justify-center gap-1 transition-colors ${
                   active
-                    ? 'text-blue-600 dark:text-lime-400'
+                    ? 'text-[#007BA7] dark:text-[#FF4D94]'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >

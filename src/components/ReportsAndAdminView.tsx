@@ -222,13 +222,13 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h2 className="font-display text-xl font-bold">{t.reportsTitle}</h2>
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-200 dark:bg-slate-900 w-fit">
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-200 dark:bg-[#040509] border border-transparent dark:border-[#1B2336] w-fit">
           <button
             type="button"
             onClick={() => setActiveTab('rider')}
             className={`min-h-[40px] px-3.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
               activeTab === 'rider'
-                ? 'bg-white dark:bg-blue-600 text-slate-950 dark:text-white'
+                ? 'bg-white dark:bg-[#007BA7] text-slate-950 dark:text-white'
                 : 'text-slate-600 dark:text-slate-400'
             }`}
           >
@@ -239,7 +239,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
             onClick={() => setActiveTab('admin')}
             className={`min-h-[40px] px-3.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
               activeTab === 'admin'
-                ? 'bg-white dark:bg-blue-600 text-slate-950 dark:text-white'
+                ? 'bg-white dark:bg-[#007BA7] text-slate-950 dark:text-white'
                 : 'text-slate-600 dark:text-slate-400'
             }`}
           >
@@ -249,7 +249,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
       </div>
 
       {statusMessage && (
-        <div className="rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 px-4 py-3 text-xs text-blue-900 dark:text-blue-200">
+        <div className="rounded-2xl bg-[#007BA7]/10 dark:bg-[#007BA7]/15 border border-[#007BA7]/40 px-4 py-3 text-xs text-[#005B7F] dark:text-[#7DD3FC]">
           {statusMessage}
         </div>
       )}
@@ -258,7 +258,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
         <div className="space-y-5">
           <form
             onSubmit={handleReportSubmit}
-            className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-5 space-y-4"
+            className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-5 space-y-4"
           >
             <p className="text-xs text-amber-700 dark:text-amber-300">
               Rider submissions are strictly marked as unverified reports until confirmed by a transit authority.
@@ -272,7 +272,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                 <select
                   value={reportRouteId}
                   onChange={(e) => setReportRouteId(e.target.value)}
-                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
                 >
                   {routes.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -296,7 +296,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                         | 'feedback'
                     )
                   }
-                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
                 >
                   <option value="route_diversion">Route Diversion</option>
                   <option value="temp_stop_shift">Temporary Stop Shift</option>
@@ -315,7 +315,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                 value={locationNote}
                 onChange={(e) => setLocationNote(e.target.value)}
                 placeholder="e.g. Near Gemini Flyover Northbound"
-                className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
               />
             </div>
 
@@ -328,14 +328,14 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe the diversion or stop change clearly..."
-                className="w-full rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 p-3 text-sm"
+                className="w-full rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] p-3 text-sm"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+              className="w-full min-h-[48px] rounded-xl bg-[#007BA7] hover:bg-[#0090C1] text-white font-display font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
               <span>{t.submitReport}</span>
@@ -351,10 +351,10 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
             {tempOverrides.map((ov) => (
               <div
                 key={ov.id}
-                className="rounded-2xl bg-white dark:bg-[#0E131F] border border-lime-500/40 p-4 space-y-1.5"
+                className="rounded-2xl bg-white dark:bg-[#080A10] border border-[#007BA7]/50 p-4 space-y-1.5"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-lime-700 dark:text-lime-400 flex items-center gap-1.5">
+                  <span className="font-semibold text-[#007BA7] dark:text-[#38BDF8] flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                     {t.verifiedAuthorityLabel}
                   </span>
@@ -374,7 +374,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
             {reports.map((rep) => (
               <div
                 key={rep.id}
-                className="rounded-2xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-4 space-y-1.5"
+                className="rounded-2xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-4 space-y-1.5"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
@@ -399,7 +399,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
         <div className="space-y-5">
           <form
             onSubmit={handlePublishOverride}
-            className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-5 space-y-4"
+            className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-5 space-y-4"
           >
             <h3 className="font-display text-base font-bold">
               Publish Verified Temporary Stop Relocation
@@ -413,7 +413,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                 <select
                   value={adminStopId}
                   onChange={(e) => setAdminStopId(e.target.value)}
-                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
                 >
                   {stops.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -430,7 +430,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                   type="number"
                   value={walkDistM}
                   onChange={(e) => setWalkDistM(e.target.value)}
-                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm font-mono-tabular"
+                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm font-mono-tabular"
                 />
               </div>
             </div>
@@ -443,7 +443,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                 type="text"
                 value={walkDirEn}
                 onChange={(e) => setWalkDirEn(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
               />
             </div>
 
@@ -456,7 +456,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                   type="text"
                   value={reasonEn}
                   onChange={(e) => setReasonEn(e.target.value)}
-                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
                 />
               </div>
               <div>
@@ -467,7 +467,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                   type="text"
                   value={authorityName}
                   onChange={(e) => setAuthorityName(e.target.value)}
-                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
                 />
               </div>
             </div>
@@ -475,18 +475,18 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
             <button
               type="submit"
               disabled={submitting || isOffline}
-              className="w-full min-h-[48px] rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-display font-bold text-sm transition-colors disabled:opacity-50"
+              className="w-full min-h-[48px] rounded-xl bg-[#FF2E7E] hover:bg-[#FF4D94] text-black font-display font-bold text-sm transition-colors disabled:opacity-50"
             >
               Publish Verified Stop Shift
             </button>
 
             {tempOverrides.length > 0 && (
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="pt-3 border-t border-slate-200 dark:border-[#1B2336] space-y-2">
                 <p className="text-xs font-semibold text-slate-500">Active Overrides</p>
                 {tempOverrides.map((ov) => (
                   <div
                     key={ov.id}
-                    className="flex items-center justify-between gap-2 text-xs bg-slate-100 dark:bg-[#07090F] px-3 py-2 rounded-xl"
+                    className="flex items-center justify-between gap-2 text-xs bg-slate-100 dark:bg-[#040509] px-3 py-2 rounded-xl"
                   >
                     <span>
                       {ov.originalNameEn} ({ov.walkingDistanceM}m)
@@ -507,7 +507,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
 
           <form
             onSubmit={handleAddRoute}
-            className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-5 space-y-4"
+            className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-5 space-y-4"
           >
             <h3 className="font-display text-base font-bold">Add Official / Custom Route</h3>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -516,19 +516,19 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                 value={newRouteNum}
                 onChange={(e) => setNewRouteNum(e.target.value)}
                 placeholder="Route No (e.g. M70)"
-                className="min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                className="min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
               />
               <input
                 type="number"
                 value={newDuration}
                 onChange={(e) => setNewDuration(e.target.value)}
                 placeholder="Duration mins"
-                className="min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm font-mono-tabular"
+                className="min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm font-mono-tabular"
               />
               <select
                 value={newOriginId}
                 onChange={(e) => setNewOriginId(e.target.value)}
-                className="min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                className="min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
               >
                 {stops.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -539,7 +539,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
               <select
                 value={newDestId}
                 onChange={(e) => setNewDestId(e.target.value)}
-                className="min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                className="min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
               >
                 {stops.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -553,12 +553,12 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
               value={newCorridorEn}
               onChange={(e) => setNewCorridorEn(e.target.value)}
               placeholder="Corridor description (e.g. Via Guindy & Inner Ring Rd)"
-              className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+              className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
             />
             <button
               type="submit"
               disabled={submitting || isOffline}
-              className="w-full min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+              className="w-full min-h-[48px] rounded-xl bg-[#007BA7] hover:bg-[#0090C1] text-white font-display font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
             >
               <PlusCircle className="w-4 h-4" aria-hidden="true" />
               <span>Add Route to Catalog</span>
@@ -567,7 +567,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
 
           <form
             onSubmit={handlePublishAlert}
-            className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-5 space-y-4"
+            className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-5 space-y-4"
           >
             <h3 className="font-display text-base font-bold flex items-center gap-2">
               <Megaphone className="w-4 h-4 text-amber-500" aria-hidden="true" />
@@ -581,7 +581,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                 <select
                   value={alertCategory}
                   onChange={(e) => setAlertCategory(e.target.value as AuthorityAlertCategory)}
-                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
                 >
                   <option value="strike">Transit Strike</option>
                   <option value="road_block">Road Block</option>
@@ -598,7 +598,7 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
                   value={alertRoutesText}
                   onChange={(e) => setAlertRoutesText(e.target.value)}
                   placeholder="e.g. 29C, 5B"
-                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm font-mono-tabular"
+                  className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm font-mono-tabular"
                 />
               </div>
             </div>
@@ -607,14 +607,14 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
               value={alertTitle}
               onChange={(e) => setAlertTitle(e.target.value)}
               placeholder="Headline (e.g. Mount Road Closure Near Spencer Plaza)"
-              className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3 text-sm"
+              className="w-full min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3 text-sm"
             />
             <textarea
               rows={2}
               value={alertMessage}
               onChange={(e) => setAlertMessage(e.target.value)}
               placeholder="Details for riders (diversions, expected delay, or strike advisory)..."
-              className="w-full rounded-xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 p-3 text-sm"
+              className="w-full rounded-xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] p-3 text-sm"
             />
             <button
               type="submit"
@@ -626,12 +626,12 @@ export const ReportsAndAdminView: React.FC<ReportsAndAdminViewProps> = ({
             </button>
 
             {authorityAlerts.length > 0 && (
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="pt-3 border-t border-slate-200 dark:border-[#1B2336] space-y-2">
                 <p className="text-xs font-semibold text-slate-500">Active Authority Alerts</p>
                 {authorityAlerts.map((alert) => (
                   <div
                     key={alert.id}
-                    className="flex items-center justify-between gap-2 text-xs bg-slate-100 dark:bg-[#07090F] px-3 py-2 rounded-xl"
+                    className="flex items-center justify-between gap-2 text-xs bg-slate-100 dark:bg-[#040509] px-3 py-2 rounded-xl"
                   >
                     <span className="truncate font-medium">{alert.titleEn}</span>
                     <button

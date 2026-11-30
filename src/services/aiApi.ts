@@ -46,7 +46,7 @@ export async function sendTransitChatMessage(payload: {
   groundingMode: 'none' | 'maps' | 'search';
   savedRoutesSummary: string;
   userLatLng: LatLng | null;
-  language: SupportedLanguage;
+  language: SupportedLanguage | 'auto';
 }): Promise<AiChatResponse> {
   const res = await fetch('/api/ai/chat', {
     method: 'POST',
@@ -58,6 +58,24 @@ export async function sendTransitChatMessage(payload: {
     throw new Error(data.error ?? `Chat request failed (${res.status})`);
   }
   return data as AiChatResponse;
+}
+
+export async function fetchTtsAudio(payload: {
+  text: string;
+  language: SupportedLanguage;
+  urgent?: boolean;
+  voiceName?: string;
+}): Promise<{ audioBase64: string; mimeType: string; modelUsed: string }> {
+  const res = await fetch('/api/ai/tts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.audioBase64) {
+    throw new Error(data.error ?? `TTS request failed (${res.status})`);
+  }
+  return data as { audioBase64: string; mimeType: string; modelUsed: string };
 }
 
 export async function fetchMapsClientConfig(): Promise<{ apiKey: string }> {

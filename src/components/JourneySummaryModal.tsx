@@ -32,7 +32,7 @@ interface JourneySummaryModalProps {
   onSubmitCrowdedness: (route: BusRoute, level: CrowdednessLevel) => Promise<void> | void;
 }
 
-function formatJourneyDuration(durationMs: number, lang: 'en' | 'ta'): string {
+function formatJourneyDuration(durationMs: number, lang: AppSettings['language']): string {
   const totalSec = Math.max(1, Math.round(durationMs / 1000));
   const hours = Math.floor(totalSec / 3600);
   const mins = Math.floor((totalSec % 3600) / 60);
@@ -94,9 +94,9 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
       label: t.crowdednessLow,
       desc: t.crowdednessLowDesc,
       activeClass:
-        'bg-lime-100 dark:bg-lime-950/50 border-lime-500 text-lime-950 dark:text-lime-200',
+        'bg-[#007BA7]/15 dark:bg-[#007BA7]/25 border-[#007BA7] text-[#005B7F] dark:text-[#7DD3FC]',
       idleClass:
-        'bg-white dark:bg-[#0E131F] border-slate-200 dark:border-slate-800 hover:border-lime-500 text-slate-900 dark:text-slate-100',
+        'bg-white dark:bg-[#080A10] border-slate-200 dark:border-[#1B2336] hover:border-[#007BA7] text-slate-900 dark:text-slate-100',
     },
     {
       level: 'medium',
@@ -105,7 +105,7 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
       activeClass:
         'bg-amber-100 dark:bg-amber-950/50 border-amber-500 text-amber-950 dark:text-amber-200',
       idleClass:
-        'bg-white dark:bg-[#0E131F] border-slate-200 dark:border-slate-800 hover:border-amber-500 text-slate-900 dark:text-slate-100',
+        'bg-white dark:bg-[#080A10] border-slate-200 dark:border-[#1B2336] hover:border-amber-500 text-slate-900 dark:text-slate-100',
     },
     {
       level: 'high',
@@ -114,7 +114,7 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
       activeClass:
         'bg-orange-100 dark:bg-orange-950/50 border-orange-500 text-orange-950 dark:text-orange-200',
       idleClass:
-        'bg-white dark:bg-[#0E131F] border-slate-200 dark:border-slate-800 hover:border-orange-500 text-slate-900 dark:text-slate-100',
+        'bg-white dark:bg-[#080A10] border-slate-200 dark:border-[#1B2336] hover:border-orange-500 text-slate-900 dark:text-slate-100',
     },
   ];
 
@@ -133,10 +133,10 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
       aria-labelledby="journey-summary-heading"
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6"
     >
-      <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-700 text-slate-950 dark:text-slate-100 p-5 sm:p-6 space-y-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] text-slate-950 dark:text-slate-100 p-5 sm:p-6 space-y-5 shadow-2xl max-h-[92vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-start gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-lime-400 text-slate-950 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#FF2E7E] text-black flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
@@ -147,7 +147,7 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
               {t.journeySummaryTitle}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
-              <span className="font-mono-tabular font-bold text-blue-600 dark:text-blue-400">
+              <span className="font-mono-tabular font-bold text-[#007BA7] dark:text-[#38BDF8]">
                 Bus {summary.route.routeNumber}
               </span>
               <span>·</span>
@@ -162,12 +162,12 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
 
         {/* Distance, Duration & Estimated Ticket Fare Metrics */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 p-4">
+          <div className="rounded-2xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] p-4">
             <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <RouteIcon className="w-3.5 h-3.5 text-blue-500" aria-hidden="true" />
+              <RouteIcon className="w-3.5 h-3.5 text-[#007BA7] dark:text-[#38BDF8]" aria-hidden="true" />
               <span>{t.totalDistanceLabel}</span>
             </p>
-            <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-lime-700 dark:text-lime-400 mt-1.5">
+            <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-[#C81259] dark:text-[#FF4D94] mt-1.5">
               {summary.distanceTraveledMeters > 0
                 ? formatDistance(summary.distanceTraveledMeters, lang)
                 : lang === 'ta'
@@ -176,9 +176,9 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
             </p>
           </div>
 
-          <div className="rounded-2xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 p-4">
+          <div className="rounded-2xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] p-4">
             <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-blue-500" aria-hidden="true" />
+              <Clock className="w-3.5 h-3.5 text-[#007BA7] dark:text-[#38BDF8]" aria-hidden="true" />
               <span>{t.journeyDurationLabel}</span>
             </p>
             <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5">
@@ -196,12 +196,12 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
             farePerKmInr: settings.farePerKmInr,
           });
           return (
-            <div className="rounded-2xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between gap-3">
+            <div className="rounded-2xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-4 py-3 flex items-center justify-between gap-3">
               <span className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2 font-semibold">
-                <Ticket className="w-4 h-4 text-lime-600 dark:text-lime-400 shrink-0" aria-hidden="true" />
+                <Ticket className="w-4 h-4 text-[#C81259] dark:text-[#FF4D94] shrink-0" aria-hidden="true" />
                 <span>{t.estimatedFareLabel}</span>
               </span>
-              <span className="font-mono-tabular text-sm font-bold text-lime-700 dark:text-lime-400">
+              <span className="font-mono-tabular text-sm font-bold text-[#C81259] dark:text-[#FF4D94]">
                 ~₹{fareInfo.estimatedFareInr}{' '}
                 <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
                   ({fareInfo.distanceKm.toFixed(1)} km @ ₹{fareInfo.farePerKmInr.toFixed(1)}/km)
@@ -212,7 +212,7 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
         })()}
 
         {/* Deviations & Delays Brief Report */}
-        <div className="rounded-2xl bg-slate-50 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+        <div className="rounded-2xl bg-slate-50 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               {t.rideReportHeading}
@@ -227,13 +227,13 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
             className={`rounded-xl border p-3 text-xs flex items-start gap-2.5 ${
               hasDeviations
                 ? 'bg-orange-50 dark:bg-orange-950/30 border-orange-300 dark:border-orange-700/60 text-orange-900 dark:text-orange-200'
-                : 'bg-lime-50 dark:bg-lime-950/20 border-lime-300/70 dark:border-lime-800/50 text-lime-900 dark:text-lime-200'
+                : 'bg-[#007BA7]/10 dark:bg-[#007BA7]/15 border-[#007BA7]/40 text-[#005B7F] dark:text-[#7DD3FC]'
             }`}
           >
             {hasDeviations ? (
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-orange-500" aria-hidden="true" />
             ) : (
-              <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-lime-600 dark:text-lime-400" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#007BA7] dark:text-[#38BDF8]" aria-hidden="true" />
             )}
             <div>
               <p className="font-semibold">
@@ -264,12 +264,12 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
             className={`rounded-xl border p-3 text-xs flex items-start gap-2.5 ${
               hasDelays
                 ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700/60 text-amber-900 dark:text-amber-200'
-                : 'bg-lime-50 dark:bg-lime-950/20 border-lime-300/70 dark:border-lime-800/50 text-lime-900 dark:text-lime-200'
+                : 'bg-[#007BA7]/10 dark:bg-[#007BA7]/15 border-[#007BA7]/40 text-[#005B7F] dark:text-[#7DD3FC]'
             }`}
           >
             <Gauge
               className={`w-4 h-4 shrink-0 mt-0.5 ${
-                hasDelays ? 'text-amber-500' : 'text-lime-600 dark:text-lime-400'
+                hasDelays ? 'text-amber-500' : 'text-[#007BA7] dark:text-[#38BDF8]'
               }`}
               aria-hidden="true"
             />
@@ -313,11 +313,11 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
         </div>
 
         {/* Bus Crowdedness Report */}
-        <div className="rounded-2xl bg-slate-50 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+        <div className="rounded-2xl bg-slate-50 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] p-4 space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-blue-500" aria-hidden="true" />
+                <Users className="w-3.5 h-3.5 text-[#007BA7] dark:text-[#38BDF8]" aria-hidden="true" />
                 <span>{t.crowdednessQuestion}</span>
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -358,7 +358,7 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
           {crowdSaved && (
             <p
               role="status"
-              className="text-xs font-semibold text-lime-700 dark:text-lime-400 flex items-center gap-1.5"
+              className="text-xs font-semibold text-[#C81259] dark:text-[#FF4D94] flex items-center gap-1.5"
             >
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{t.crowdednessSaved}</span>
@@ -371,7 +371,7 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-full min-h-[52px] rounded-2xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-display font-bold text-base flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[52px] rounded-2xl bg-[#FF2E7E] hover:bg-[#FF4D94] text-black font-display font-bold text-base flex items-center justify-center gap-2 transition-colors"
           >
             <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
             <span>{t.summaryDoneCta}</span>
@@ -380,7 +380,7 @@ export const JourneySummaryModal: React.FC<JourneySummaryModalProps> = ({
           <button
             type="button"
             onClick={onOpenFeedback}
-            className="w-full min-h-[46px] rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[46px] rounded-2xl bg-slate-100 dark:bg-[#111726] hover:bg-slate-200 dark:hover:bg-[#1B2336] text-slate-800 dark:text-slate-200 font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
           >
             <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
             <span>{t.summaryFeedbackCta}</span>

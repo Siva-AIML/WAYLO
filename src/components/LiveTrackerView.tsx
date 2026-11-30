@@ -83,8 +83,8 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
 
   if (!session) {
     return (
-      <div className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-6 text-center space-y-4">
-        <div className="w-12 h-12 rounded-2xl bg-blue-600/15 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
+      <div className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-6 text-center space-y-4">
+        <div className="w-12 h-12 rounded-2xl bg-[#007BA7]/15 text-[#007BA7] dark:text-[#38BDF8] flex items-center justify-center mx-auto">
           <LocateFixed className="w-6 h-6" aria-hidden="true" />
         </div>
         <h2 className="font-display text-xl font-bold">{t.noActiveJourney}</h2>
@@ -94,7 +94,7 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
         <button
           type="button"
           onClick={onGoToSearch}
-          className="min-h-[48px] px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-sm transition-colors"
+          className="min-h-[48px] px-6 rounded-2xl bg-[#007BA7] hover:bg-[#0090C1] text-white font-display font-bold text-sm transition-colors"
         >
           {t.searchButton}
         </button>
@@ -166,16 +166,16 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
       {settings.batterySaver && (
         <div
           role="status"
-          className="rounded-2xl bg-lime-50 dark:bg-lime-950/30 border border-lime-300 dark:border-lime-700/60 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-lime-900 dark:text-lime-200"
+          className="rounded-2xl bg-[#007BA7]/10 dark:bg-[#007BA7]/20 border border-[#007BA7]/50 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-sky-950 dark:text-sky-100"
         >
           <span className="flex items-center gap-2">
-            <BatteryCharging className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <BatteryCharging className="w-4 h-4 shrink-0 text-[#007BA7] dark:text-[#38BDF8]" aria-hidden="true" />
             <span>{t.batterySaverActiveBanner}</span>
           </span>
           <button
             type="button"
             onClick={onToggleBatterySaver}
-            className="min-h-[32px] px-2.5 rounded-lg bg-lime-400/20 hover:bg-lime-400/40 font-semibold shrink-0"
+            className="min-h-[32px] px-2.5 rounded-lg bg-[#007BA7]/20 hover:bg-[#007BA7]/35 font-semibold shrink-0"
           >
             {settings.language === 'ta' ? 'நிறுத்து' : 'Turn Off'}
           </button>
@@ -183,14 +183,14 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
       )}
 
       {/* Primary Live Telemetry Card */}
-      <section className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-5 space-y-5">
+      <section className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-5 space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {t.activeJourney} · {session.route.dataSourceLabel}
             </p>
             <div className="flex items-baseline gap-2.5 mt-1">
-              <span className="font-mono-tabular text-2xl font-bold text-blue-600 dark:text-blue-400">
+              <span className="font-mono-tabular text-2xl font-bold text-[#007BA7] dark:text-[#38BDF8]">
                 {session.route.routeNumber}
               </span>
               <span className="font-display text-xl font-bold">
@@ -205,8 +205,8 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
             <Radio
               className={`w-4 h-4 ${
                 gpsHealth === 'active'
-                  ? 'text-lime-600 dark:text-lime-400'
-                  : 'text-amber-500'
+                  ? 'text-[#007BA7] dark:text-[#38BDF8]'
+                  : 'text-[#C81259] dark:text-[#FF4D94]'
               }`}
               aria-hidden="true"
             />
@@ -216,13 +216,13 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
 
         {/* Distance & Next Stop Grid */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 p-4">
+          <div className="rounded-2xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] p-4">
             <p className="text-xs text-slate-500 dark:text-slate-400">{t.distanceRemaining}</p>
-            <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-lime-700 dark:text-lime-400 mt-1">
+            <p className="font-mono-tabular text-2xl sm:text-3xl font-bold text-[#C81259] dark:text-[#FF4D94] mt-1">
               {formatDistance(remainingMeters, settings.language)}
             </p>
           </div>
-          <div className="rounded-2xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 p-4">
+          <div className="rounded-2xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] p-4">
             <p className="text-xs text-slate-500 dark:text-slate-400">{t.nextStop}</p>
             <p className="font-display text-base sm:text-lg font-bold mt-1 truncate">
               {nextInfo
@@ -240,17 +240,17 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
         </div>
 
         {/* Honest ETA, Ticket Fare & Corridor Alignment */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-[#1B2336]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>
               <strong className="text-slate-800 dark:text-slate-200">{t.etaLabel}:</strong>{' '}
               {etaMins !== null ? `~${etaMins} min` : t.etaUnavailable}
             </span>
             <span className="inline-flex items-center gap-1 font-mono-tabular text-slate-800 dark:text-slate-200">
-              <Ticket className="w-3.5 h-3.5 text-lime-600 dark:text-lime-400 shrink-0" aria-hidden="true" />
+              <Ticket className="w-3.5 h-3.5 text-[#007BA7] dark:text-[#38BDF8] shrink-0" aria-hidden="true" />
               <span>
                 {t.estimatedFareLabel}:{' '}
-                <strong className="text-lime-700 dark:text-lime-400">
+                <strong className="text-[#C81259] dark:text-[#FF4D94]">
                   ~₹{fareInfo.estimatedFareInr}
                 </strong>{' '}
                 <span className="text-slate-500 dark:text-slate-400">
@@ -273,8 +273,8 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
             delayEstimation.status === 'delayed'
               ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700/60 text-amber-950 dark:text-amber-100'
               : delayEstimation.status === 'on_pace'
-              ? 'bg-lime-50 dark:bg-lime-950/20 border-lime-300 dark:border-lime-700/50 text-lime-950 dark:text-lime-100'
-              : 'bg-slate-100 dark:bg-[#07090F] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+              ? 'bg-[#007BA7]/10 dark:bg-[#007BA7]/15 border-[#007BA7]/50 text-sky-950 dark:text-sky-100'
+              : 'bg-slate-100 dark:bg-[#040509] border-slate-200 dark:border-[#1B2336] text-slate-700 dark:text-slate-300'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
@@ -286,7 +286,7 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
                   className={`w-4 h-4 shrink-0 ${
                     delayEstimation.status === 'delayed'
                       ? 'text-amber-600 dark:text-amber-400'
-                      : 'text-lime-600 dark:text-lime-400'
+                      : 'text-[#007BA7] dark:text-[#38BDF8]'
                   }`}
                   aria-hidden="true"
                 />
@@ -328,8 +328,8 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
 
         {/* Temporary Stop Override Banner during ride */}
         {tempOverride && (
-          <div className="rounded-2xl bg-lime-50 dark:bg-lime-950/25 border border-lime-300 dark:border-lime-700/60 p-3.5 text-xs space-y-1">
-            <p className="font-semibold text-lime-900 dark:text-lime-300 flex items-center gap-1.5">
+          <div className="rounded-2xl bg-[#FF2E7E]/10 dark:bg-[#FF2E7E]/15 border border-[#FF2E7E]/60 p-3.5 text-xs space-y-1">
+            <p className="font-semibold text-[#C81259] dark:text-[#FF4D94] flex items-center gap-1.5">
               <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
               {t.tempStopShiftTitle} · {t.verifiedAuthorityLabel}
             </p>
@@ -342,12 +342,12 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
         )}
 
         {/* Wake Me Up Alarm Quick Toggle */}
-        <div className="rounded-2xl bg-slate-100 dark:bg-[#07090F] border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <div className="rounded-2xl bg-slate-100 dark:bg-[#040509] border border-slate-200 dark:border-[#1B2336] px-3.5 py-2.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <AlarmClock
               className={`w-4 h-4 shrink-0 ${
                 settings.wakeMeUpEnabled
-                  ? 'text-lime-600 dark:text-lime-400'
+                  ? 'text-[#C81259] dark:text-[#FF4D94]'
                   : 'text-slate-400'
               }`}
               aria-hidden="true"
@@ -373,8 +373,8 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
             onClick={onToggleWakeMeUp}
             className={`min-h-[36px] px-3.5 rounded-xl text-xs font-bold shrink-0 transition-colors ${
               settings.wakeMeUpEnabled
-                ? 'bg-lime-400 text-slate-950'
-                : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                ? 'bg-[#FF2E7E] text-black'
+                : 'bg-slate-200 dark:bg-[#111726] text-slate-600 dark:text-slate-300'
             }`}
           >
             {settings.wakeMeUpEnabled ? 'ON' : 'OFF'}
@@ -385,19 +385,19 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
         <div
           className={`rounded-2xl border px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors ${
             session.voiceMutedForSession
-              ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700/60'
-              : 'bg-slate-100 dark:bg-[#07090F] border-slate-200 dark:border-slate-800'
+              ? 'bg-[#FF2E7E]/10 dark:bg-[#FF2E7E]/15 border-[#FF2E7E]/60'
+              : 'bg-slate-100 dark:bg-[#040509] border-slate-200 dark:border-[#1B2336]'
           }`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
             {session.voiceMutedForSession ? (
               <VolumeX
-                className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400"
+                className="w-4 h-4 shrink-0 text-[#C81259] dark:text-[#FF4D94]"
                 aria-hidden="true"
               />
             ) : (
               <Volume2
-                className="w-4 h-4 shrink-0 text-blue-500"
+                className="w-4 h-4 shrink-0 text-[#007BA7] dark:text-[#38BDF8]"
                 aria-hidden="true"
               />
             )}
@@ -420,8 +420,8 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
             onClick={onToggleSessionVoiceMute}
             className={`min-h-[36px] px-3.5 rounded-xl text-xs font-bold shrink-0 transition-colors ${
               session.voiceMutedForSession
-                ? 'bg-amber-500 text-slate-950'
-                : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                ? 'bg-[#FF2E7E] text-black'
+                : 'bg-slate-200 dark:bg-[#111726] text-slate-600 dark:text-slate-300'
             }`}
           >
             {session.voiceMutedForSession ? 'ON' : 'OFF'}
@@ -432,7 +432,7 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
         <button
           type="button"
           onClick={onGotDown}
-          className="w-full min-h-[52px] rounded-2xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-display font-bold text-base flex items-center justify-center gap-2 transition-colors active:scale-[0.99]"
+          className="w-full min-h-[52px] rounded-2xl bg-[#FF2E7E] hover:bg-[#FF4D94] text-black font-display font-bold text-base flex items-center justify-center gap-2 transition-colors active:scale-[0.99]"
         >
           <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
           <span>{t.iGotDown}</span>
@@ -440,10 +440,10 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
       </section>
 
       {/* Built-in Field Test & GPS/Network Failure Simulator */}
-      <section className="rounded-3xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3">
+      <section className="rounded-3xl bg-white dark:bg-[#080A10] border border-slate-200 dark:border-[#1B2336] p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm font-bold flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-blue-500" aria-hidden="true" />
+            <SlidersHorizontal className="w-4 h-4 text-[#007BA7] dark:text-[#38BDF8]" aria-hidden="true" />
             <span>{t.fieldTestTitle}</span>
           </h3>
           <button
@@ -452,8 +452,8 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
             aria-pressed={simulatedOffline}
             className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors ${
               simulatedOffline
-                ? 'bg-amber-500 text-slate-950'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                ? 'bg-[#FF2E7E] text-black'
+                : 'bg-slate-100 dark:bg-[#111726] text-slate-700 dark:text-slate-300'
             }`}
           >
             {simulatedOffline ? 'Offline Test: ON' : 'Test Offline Mode'}
@@ -479,8 +479,8 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
                 aria-pressed={active}
                 className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                   active
-                    ? 'bg-blue-600 border-blue-500 text-white'
-                    : 'bg-slate-50 dark:bg-[#07090F] border-slate-200 dark:border-slate-800 hover:border-blue-500/60'
+                    ? 'bg-[#007BA7] border-[#38BDF8] text-white'
+                    : 'bg-slate-50 dark:bg-[#040509] border-slate-200 dark:border-[#1B2336] hover:border-[#007BA7]'
                 }`}
               >
                 {mode.label}
@@ -496,21 +496,21 @@ export const LiveTrackerView: React.FC<LiveTrackerViewProps> = ({
           <button
             type="button"
             onClick={() => onJumpNearStop(settings.alertDistances.earlyMeters - 60)}
-            className="min-h-[36px] px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-mono-tabular transition-colors"
+            className="min-h-[36px] px-3 rounded-lg bg-slate-100 dark:bg-[#111726] hover:bg-[#007BA7] hover:text-white text-xs font-mono-tabular transition-colors"
           >
             {settings.alertDistances.earlyMeters}m
           </button>
           <button
             type="button"
             onClick={() => onJumpNearStop(settings.alertDistances.approachingMeters - 40)}
-            className="min-h-[36px] px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-mono-tabular transition-colors"
+            className="min-h-[36px] px-3 rounded-lg bg-slate-100 dark:bg-[#111726] hover:bg-[#007BA7] hover:text-white text-xs font-mono-tabular transition-colors"
           >
             {settings.alertDistances.approachingMeters}m
           </button>
           <button
             type="button"
             onClick={() => onJumpNearStop(settings.alertDistances.finalMeters - 30)}
-            className="min-h-[36px] px-3 rounded-lg bg-lime-400/20 text-lime-700 dark:text-lime-300 hover:bg-lime-400 hover:text-slate-950 text-xs font-mono-tabular font-semibold transition-colors"
+            className="min-h-[36px] px-3 rounded-lg bg-[#FF2E7E]/20 text-[#C81259] dark:text-[#FF4D94] hover:bg-[#FF2E7E] hover:text-black text-xs font-mono-tabular font-semibold transition-colors"
           >
             {settings.alertDistances.finalMeters}m (Final)
           </button>

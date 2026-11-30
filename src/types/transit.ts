@@ -1,6 +1,6 @@
-export type SupportedLanguage = 'en' | 'ta';
+export type SupportedLanguage = 'en' | 'ta' | 'hi' | 'te' | 'kn' | 'ml';
 
-export type FutureIndianLanguage = 'hi' | 'te' | 'kn' | 'ml';
+export type NaturalVoiceName = 'Zephyr' | 'Kore' | 'Puck' | 'Charon' | 'Fenrir';
 
 export type VerificationStatus = 'verified_authority' | 'unverified_rider_report' | 'demo_dataset';
 
@@ -104,6 +104,7 @@ export interface AppSettings {
   nightModeSchedule: NightModeSchedule;
   accessibility: AccessibilitySettings;
   farePerKmInr: number;
+  voiceName?: NaturalVoiceName;
 }
 
 export type GpsSourceMode =
@@ -151,6 +152,7 @@ export interface JourneyHistoryRecord {
   timestamp: string;
   completed: boolean;
   durationMins?: number;
+  distanceKm?: number;
 }
 
 export type RouteSortOption = 'recommended' | 'fastest' | 'fewest_transfers';
@@ -237,6 +239,7 @@ export interface CrowdednessReport {
   routeNumber: string;
   level: CrowdednessLevel;
   createdAt: string;
+  localHour?: number;
   synced: boolean;
 }
 
@@ -247,6 +250,31 @@ export interface RouteCrowdednessSummary {
   dominantLevel: CrowdednessLevel | null;
   latestLevel: CrowdednessLevel | null;
   latestReportedAt: string | null;
+}
+
+export interface BoardingWindowStat {
+  id: string;
+  labelEn: string;
+  labelTa: string;
+  windowText: string;
+  startHour: number;
+  endHour: number;
+  reportCount: number;
+  lowCount: number;
+  mediumCount: number;
+  highCount: number;
+  avgCongestionScore: number;
+  expectedLevel: CrowdednessLevel;
+}
+
+export interface OptimalBoardingSuggestion {
+  routeId: string;
+  hasEnoughData: boolean;
+  totalReports: number;
+  recommendedWindow: BoardingWindowStat | null;
+  peakWindowToAvoid: BoardingWindowStat | null;
+  windowStats: BoardingWindowStat[];
+  lowCrowdSharePct: number;
 }
 
 export type AuthorityAlertCategory =

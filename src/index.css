@@ -23,10 +23,10 @@
   }
 }
 
-/* Leaflet map overrides to match Midnight Black / Cobalt Blue aesthetic */
+/* Map overrides to match Jet Black / Cerulean Blue / Neon Rose aesthetic */
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #0B0F19;
+  background: #000000;
 }
 
 html:not(.dark) .leaflet-container {
@@ -39,7 +39,7 @@ html:not(.dark) .leaflet-container {
 
 .leaflet-control-attribution {
   font-size: 10px !important;
-  background: rgba(7, 9, 15, 0.72) !important;
+  background: rgba(0, 0, 0, 0.78) !important;
   color: #94a3b8 !important;
 }
 
@@ -49,7 +49,7 @@ html:not(.dark) .leaflet-control-attribution {
 }
 
 .leaflet-control-attribution a {
-  color: #60a5fa !important;
+  color: #38bdf8 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -95,8 +95,9 @@ html.high-contrast:not(.dark) body {
   color: #000000 !important;
 }
 
-html.high-contrast.dark .dark\:bg-\[\#0E131F\],
-html.high-contrast.dark .dark\:bg-\[\#07090F\] {
+html.high-contrast.dark .dark\:bg-\[\#080A10\],
+html.high-contrast.dark .dark\:bg-\[\#040509\],
+html.high-contrast.dark .dark\:bg-\[\#000000\] {
   background-color: #000000 !important;
 }
 
@@ -107,7 +108,8 @@ html.high-contrast:not(.dark) .bg-slate-100 {
 }
 
 html.high-contrast.dark .dark\:border-slate-800,
-html.high-contrast.dark .dark\:border-slate-700 {
+html.high-contrast.dark .dark\:border-slate-700,
+html.high-contrast.dark .dark\:border-\[\#1B2336\] {
   border-color: #facc15 !important;
   border-width: 1.5px !important;
 }

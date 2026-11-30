@@ -44,6 +44,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     screenReaderAssist: false,
   },
   farePerKmInr: 2.5,
+  voiceName: 'Zephyr',
 };
 
 export interface CachedTransitCatalog {

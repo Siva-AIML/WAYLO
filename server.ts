@@ -11,6 +11,7 @@ import {
   DEMO_ROUTES,
   DEMO_STOPS,
   INITIAL_AUTHORITY_ALERTS,
+  INITIAL_CROWDEDNESS_REPORTS,
   INITIAL_REPORTS,
   INITIAL_TEMP_STOP_OVERRIDES,
 } from './src/data/demoRoutes.ts';
@@ -37,7 +38,7 @@ const stopsStore: BusStop[] = [...DEMO_STOPS];
 const routesStore: BusRoute[] = [...DEMO_ROUTES];
 const tempOverridesStore: TemporaryStopOverride[] = [...INITIAL_TEMP_STOP_OVERRIDES];
 const reportsStore: DiversionReport[] = [...INITIAL_REPORTS];
-const crowdednessReportsStore: CrowdednessReport[] = [];
+const crowdednessReportsStore: CrowdednessReport[] = [...INITIAL_CROWDEDNESS_REPORTS];
 const authorityAlertsStore: AuthorityAlert[] = [...INITIAL_AUTHORITY_ALERTS];
 const vectorTileServerCache = new Map<string, CachedVectorTile>();
 
@@ -149,12 +150,59 @@ function formatGeminiError(err: unknown): { status: number; message: string } {
   return { status: 500, message: raw || 'Gemini request failed.' };
 }
 
+type AllowedVoiceName = 'Zephyr' | 'Kore' | 'Puck' | 'Charon' | 'Fenrir';
+
+const ALLOWED_VOICES: ReadonlySet<AllowedVoiceName> = new Set([
+  'Zephyr',
+  'Kore',
+  'Puck',
+  'Charon',
+  'Fenrir',
+]);
+
+function resolveVoiceName(raw: unknown): AllowedVoiceName {
+  if (typeof raw === 'string' && ALLOWED_VOICES.has(raw as AllowedVoiceName)) {
+    return raw as AllowedVoiceName;
+  }
+  return 'Zephyr';
+}
+
+function resolveLanguageName(code: unknown): string {
+  switch (code) {
+    case 'ta':
+      return 'Tamil (தமிழ்)';
+    case 'hi':
+      return 'Hindi (हिन्दी)';
+    case 'te':
+      return 'Telugu (తెలుగు)';
+    case 'kn':
+      return 'Kannada (ಕನ್ನಡ)';
+    case 'ml':
+      return 'Malayalam (മലയാളം)';
+    case 'auto':
+      return 'the exact language the commuter speaks (Tamil, Hindi, Telugu, Kannada, Malayalam, Indian English, or natural code-switched Tanglish/Hinglish)';
+    default:
+      return 'Indian English';
+  }
+}
+
+function buildHumanRouteCatalogSummary(): string {
+  const stopNameById = new Map(stopsStore.map((s) => [s.id, s.nameEn]));
+  return routesStore
+    .map((r) => {
+      const origin = stopNameById.get(r.originStopId) ?? r.originStopId;
+      const dest = stopNameById.get(r.destinationStopId) ?? r.destinationStopId;
+      return `Bus ${r.routeNumber}: ${origin} to ${dest} (${r.corridorEn}, ~${r.estimatedDurationMins} min sample)`;
+    })
+    .join('; ');
+}
+
 async function startServer() {
   const app = express();
   app.use(express.json());
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'smart-stop-guardian', timestamp: new Date().toISOString() });
+    res.json({ ok: true, service: 'waylo', timestamp: new Date().toISOString() });
   });
 
   app.get('/api/maps-config', (_req, res) => {
@@ -643,20 +691,19 @@ async function startServer() {
         )
         .join('\n');
 
+      const targetLang = resolveLanguageName(language);
       const prompt = `Analyze these bus route candidates to ${destinationStop.nameEn} (${destinationStop.nameTa}) in Chennai based on the commuter's saved routes (${savedList}).
 Candidate routes:
 ${candidateSummary}
 
-Provide a concise, practical 3-4 sentence recommendation in ${
-        language === 'ta' ? 'Tamil (தமிழ்)' : 'English'
-      }: explain why the top-ranked bus corridor fits best given their saved history, note any stop/landmark context near ${
+Provide a concise, practical 3-4 sentence recommendation in ${targetLang}: explain why the top-ranked bus corridor fits best given their saved history, note any stop/landmark context near ${
         destinationStop.nameEn
       }, and remind them to confirm the corridor board before boarding. Never invent live bus arrival times.`;
 
       const isMaps = groundingMode === 'maps';
       const config: Record<string, unknown> = {
         systemInstruction:
-          'You are Smart Stop Guardian, a helpful Indian public bus commute advisor. Be concise, practical, and honest about demonstration bus schedules vs real-world landmarks.',
+          'You are WAYLO, a helpful Indian public bus commute advisor. Be concise, practical, and honest about demonstration bus schedules vs real-world landmarks.',
         tools: isMaps ? [{ googleMaps: {} }] : [{ googleSearch: {} }],
       };
 
@@ -715,16 +762,16 @@ Provide a concise, practical 3-4 sentence recommendation in ${
           ? 'gemini-3.1-flash-lite'
           : 'gemini-4-hydrogen';
 
-      const sysInstruction = `You are Smart Stop Guardian, a friendly, reliable public bus travel assistant for commuters in India (especially Chennai MTC corridors).
-User's preferred language: ${language === 'ta' ? 'Tamil (தமிழ்)' : 'English'}. Reply primarily in that language unless the user writes in another language.
+      const targetLang = resolveLanguageName(language);
+      const sysInstruction = `You are WAYLO, a warm, natural, reliable public bus travel companion for commuters in India (especially Chennai MTC corridors).
+User's preferred language: ${targetLang}. Reply naturally in that language unless the user writes in another Indian language or mixes languages (like Tanglish or Hinglish), in which case match their language comfortably.
 User's saved/historical routes context: ${savedRoutesSummary || 'None saved yet'}.
-Available demonstration routes in app: ${routesStore
-        .map((r) => `${r.routeNumber} (${r.corridorEn})`)
-        .join('; ')}.
+Available demonstration routes in app: ${buildHumanRouteCatalogSummary()}.
 Rules:
-1. Help users choose the right bus corridor, avoid boarding the wrong bus going to the same destination via a different road, and understand stop alerts/diversions.
-2. Never fabricate live bus GPS arrival times or official real-time schedules—state clearly when referring to the app's sample demonstration routes.
-3. Keep answers crisp, readable on a phone screen, and actionable.`;
+1. Sound friendly, human, and conversational — easy to listen to aloud or read on a phone screen. Avoid cluttered markdown tables or symbols.
+2. Help users choose the right bus corridor, avoid boarding the wrong bus going to the same destination via a different road, and understand stop alerts/diversions.
+3. Never fabricate live bus GPS arrival times or official real-time schedules—state clearly when referring to the app's sample demonstration routes.
+4. Keep answers crisp and actionable (2-4 short sentences unless more detail is asked).`;
 
       const formattedHistory = Array.isArray(history)
         ? history
@@ -778,6 +825,67 @@ Rules:
     }
   });
 
+  // Server-side Neural TTS for Tamil, Hindi, Telugu, Kannada, Malayalam & English (gemini-3.8-flash-lite-tts)
+  app.post('/api/ai/tts', async (req, res) => {
+    try {
+      const { text, language, urgent, voiceName } = req.body ?? {};
+      if (typeof text !== 'string' || !text.trim()) {
+        res.status(400).json({ error: 'Text is required for speech synthesis.' });
+        return;
+      }
+
+      const cleanText = text.trim().slice(0, 600);
+      const targetLang = resolveLanguageName(language);
+      const resolvedVoice = resolveVoiceName(voiceName);
+      const style = urgent
+        ? `Clear, brisk, attentive transit stop arrival alert spoken naturally in ${targetLang} with crisp pronunciation of bus numbers and stop names.`
+        : `Warm, natural, friendly Indian commuter voice assistant speaking clearly in ${targetLang} with conversational pacing and natural pronunciation of local bus stop names.`;
+
+      const ai = getGeminiClient();
+      const response = await ai.models.generateContent({
+        model: 'gemini-3.8-flash-lite-tts',
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              {
+                text: cleanText,
+                speechMetadata: {
+                  style,
+                },
+              },
+            ],
+          },
+        ],
+        config: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName: resolvedVoice },
+            },
+          },
+        },
+      });
+
+      const base64Audio =
+        response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+
+      if (!base64Audio) {
+        res.status(502).json({ error: 'No audio data returned by TTS model.' });
+        return;
+      }
+
+      res.json({
+        audioBase64: base64Audio,
+        mimeType: 'audio/wav',
+        modelUsed: 'gemini-3.8-flash-lite-tts',
+      });
+    } catch (err) {
+      const formatted = formatGeminiError(err);
+      res.status(formatted.status).json({ error: formatted.message });
+    }
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -807,7 +915,10 @@ Rules:
 
   wss.on('connection', async (clientWs: WebSocket, req) => {
     const reqUrl = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
-    const lang = reqUrl.searchParams.get('lang') === 'ta' ? 'ta' : 'en';
+    const langParam = reqUrl.searchParams.get('lang') ?? 'en';
+    const voiceParam = resolveVoiceName(reqUrl.searchParams.get('voice'));
+    const targetLanguageName = resolveLanguageName(langParam);
+    const routeDirectory = buildHumanRouteCatalogSummary();
     let liveSession: Awaited<ReturnType<GoogleGenAI['live']['connect']>> | null = null;
 
     try {
@@ -820,14 +931,25 @@ Rules:
           outputAudioTranscription: {},
           speechConfig: {
             voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Zephyr' },
+              prebuiltVoiceConfig: { voiceName: voiceParam },
             },
           },
-          systemInstruction: `You are Smart Stop Guardian, a calm, concise voice transit assistant for Indian bus commuters. Speak naturally in ${
-            lang === 'ta' ? 'Tamil (or simple Tamil + English stop names)' : 'Indian English'
-          }. Help the rider verify bus routes (${routesStore
-            .map((r) => `${r.routeNumber} to ${r.destinationStopId}`)
-            .join(', ')}), warn them not to assume buses with the same destination take the same road, and keep spoken replies under 2-3 short sentences for noisy bus environments.`,
+          systemInstruction: `You are WAYLO, a warm, natural, human-sounding voice companion for Indian bus commuters.
+Language behavior:
+- Default preferred language: ${targetLanguageName}.
+- Automatically understand and reply fluently in whichever Indian language the commuter speaks — Tamil (தமிழ்), Hindi (हिन्दी), Telugu (తెలుగు), Kannada (ಕನ್ನಡ), Malayalam (മലയാളം), Indian English, or natural mixed speech like Tanglish or Hinglish.
+- Always use clear, everyday spoken phrasing that sounds like a helpful local friend, never robotic, scripted, or formal.
+
+Spoken style rules:
+- Speak naturally with warm conversational flow (1 to 3 concise sentences per turn so it is effortless to hear on a busy bus).
+- Never speak markdown characters, asterisks, bullet numbers, or internal underscore IDs. Say bus numbers and stop names naturally.
+- If the commuter interrupts you, acknowledge naturally and address their new question right away.
+- Ask a brief, helpful follow-up if needed (such as which stop they are boarding from).
+
+Sample demonstration routes in WAYLO:
+${routeDirectory}
+
+Safety honesty: Remind commuters that two buses heading to the same destination often travel along different roads, and never invent live official GPS arrival times.`,
         },
         callbacks: {
           onopen: () => {
@@ -855,6 +977,9 @@ Rules:
             }
             if (content?.interrupted) {
               clientWs.send(JSON.stringify({ type: 'interrupted' }));
+            }
+            if (content?.turnComplete) {
+              clientWs.send(JSON.stringify({ type: 'turnComplete' }));
             }
           },
           onerror: (err) => {
@@ -911,7 +1036,7 @@ Rules:
 
   const PORT = Number(process.env.PORT) || 3000;
   server.listen(PORT, '0.0.0.0', () => {
-    console.log(`Smart Stop Guardian server listening on http://0.0.0.0:${PORT}`);
+    console.log(`WAYLO server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
